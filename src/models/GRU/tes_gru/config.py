@@ -445,6 +445,27 @@ if PHYS_MODE:
     assert PHYSICS_CACHE_DIR and os.path.isdir(PHYSICS_CACHE_DIR), "PHYS_MODE needs an existing PHYSICS_CACHE_DIR"
     assert OTHER_CH_MODE == "abs" and TOUTER_MODE == "abs", "physics and other reference heads are exclusive"
     assert PHYSICS_BOUND_WEIGHT == 0, "physics residual heads require zero bound weight"
+# LOSS_SPACE (Round 12, 2026-11-30; Arnold, meeting 2026-11-24): where the L1
+# loss is computed.
+#   "scaled"   (default, every round so far): on the min-max scaled
+#              temperatures, after the reference is added back.
+#   "residual" on the standardized residuals the network outputs (the
+#              "normalized difference"). The reconstruction is affine per
+#              channel, pred = reference + slope * output, with slope = KC for
+#              the T_inner anchor and scale * sd for a physics-residual head,
+#              so this is the default L1 with each channel weight divided by
+#              its slope. One common factor then rescales the three weights
+#              so the loss keeps the default magnitude (gradient clipping acts
+#              the same); only the channel ratio changes. Needs the residual
+#              form on all three channels: the T_inner anchor plus the
+#              PHYS_MODE residual heads (a direct, absolute T_outer / T_avg
+#              has no residual to compute it on).
+LOSS_SPACE = os.environ.get("LOSS_SPACE", "scaled").strip() or "scaled"
+assert LOSS_SPACE in ("scaled", "residual"), LOSS_SPACE
+if LOSS_SPACE == "residual":
+    assert TINNER_MODE == "anchor" and PHYS_MODE in ("residual", "input_residual"), \
+        "LOSS_SPACE=residual needs TINNER_MODE=anchor and PHYS_MODE=residual or input_residual"
+    assert not LOSS_W0_MODE, "LOSS_SPACE=residual already sets the T_inner weight; drop LOSS_W0_MODE"
 
 
 def warmup_lr(epoch, base_lr, warmup_epochs=None):
@@ -1110,6 +1131,8 @@ _parts += [f"Tin-{TINNER_MODE}", f"l{ANCHOR_LEAD}", f"w{_LW}",
            f"h{HIDDEN_SIZE}x{NUM_LAYERS}dp{_DP_TAG}"]
 if LOSS_W0_MODE:
     _parts.append("w0ikc")
+if LOSS_SPACE == "residual":
+    _parts.append("lsr")                     # loss on the standardized residuals (Round 12)
 if ENC_WIDTHS != "256,256":
     _parts.append("enc" + ("-".join(str(v) for v in ENC_WIDTHS_LIST) or "l"))
 if H0_MODE != "linear":

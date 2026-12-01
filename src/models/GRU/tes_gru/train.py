@@ -442,14 +442,43 @@ def set_model_constants(model, consts):
     return model
 
 
+def residual_slopes(model):
+    """d(scaled prediction) / d(network output) per channel, as in
+    rollout.reconstruct_forward_direct: KC for the T_inner anchor
+    (KA * Input + KB + KC * z) and scale * sd for a physics-residual head
+    (phys + scale * (mu + sd * (z0 + z)))."""
+    anchor = getattr(model, "tinner_anchor", None)
+    head = getattr(model, "phys_residual", None)
+    if anchor is None or head is None:
+        raise RuntimeError("LOSS_SPACE=residual needs the fitted T_inner anchor and physics-residual heads")
+    slopes = [float(anchor[2])]
+    for j in (1, 2):
+        s, _ = head["target_affine"][j]
+        slopes.append(float(s) * float(head["stats"][str(j)]["sd"]))
+    if min(slopes) <= 0:
+        raise RuntimeError("non-positive reconstruction slope: %s" % slopes)
+    return slopes
+
+
 def realised_loss_weights(model):
-    """H8: preserve the old weights unless the inverse anchor scale is requested."""
+    """H8: preserve the old weights unless the inverse anchor scale is requested.
+    LOSS_SPACE=residual (Round 12): weight_c = k * LOSS_WEIGHTS_c / slope_c, so the
+    L1 is LOSS_WEIGHTS on the network's standardized outputs; k = sum(w * slope) /
+    sum(w) keeps the total loss at the default magnitude."""
     weights = torch.tensor(LOSS_WEIGHTS, dtype=torch.float32)
     if LOSS_W0_MODE == "inv_kc":
         anchor = getattr(model, "tinner_anchor", None)
         if anchor is None or float(anchor[2]) <= 0:
             raise RuntimeError("inv_kc needs fitted positive T_inner KC")
         weights[0] = float(LOSS_WEIGHTS[0]) / float(anchor[2])
+    if LOSS_SPACE == "residual":
+        base = [float(w) for w in LOSS_WEIGHTS]
+        slopes = residual_slopes(model)
+        k = sum(w * b for w, b in zip(base, slopes)) / sum(base)
+        weights = torch.tensor([k * w / b for w, b in zip(base, slopes)], dtype=torch.float32)
+        print("LOSS_SPACE=residual: slopes %s -> weights %s (ratio 1 : %.2f : %.2f)"
+              % (["%.6f" % b for b in slopes], ["%.4f" % float(w) for w in weights],
+                 float(weights[1] / weights[0]), float(weights[2] / weights[0])))
     return weights
 
 

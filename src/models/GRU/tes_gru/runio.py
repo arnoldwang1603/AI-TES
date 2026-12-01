@@ -73,6 +73,7 @@ def run_config_dict():
         'anchor_lead': ANCHOR_LEAD,
         'loss_weights': LOSS_WEIGHTS,
         'loss_w0_mode': LOSS_W0_MODE,
+        'loss_space': LOSS_SPACE,                  # Round 12 (2026-11-30)
         'enc_widths': ENC_WIDTHS,
         'h0_mode': H0_MODE,
         'init_encoder': INIT_ENCODER,

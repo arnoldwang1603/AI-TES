@@ -71,15 +71,31 @@ LEVEL_RE = re.compile(r"r10th_([sb][0-9]{3})_")
 
 
 def level_of(run_dir, override="auto"):
-    """'nominal' or a threshold level name (s080, b050, ...)."""
+    """'nominal', a threshold level name (s080, b050, ...) or 'inlet' (Round 12 variant A:
+    trained with a reference cache whose curves are the inlet temperature, round12_unified/
+    build_inlet_cache.py; recognised from the run's recorded physics_cache_dir)."""
     if override != "auto":
         return override
     m = LEVEL_RE.match(os.path.basename(os.path.normpath(run_dir)))
-    return m.group(1) if m else "nominal"
+    if m:
+        return m.group(1)
+    try:
+        with open(os.path.join(run_dir, "run_config.json"), encoding="utf-8") as f:
+            cache = str(json.load(f).get("physics_cache_dir") or "")
+    except (OSError, ValueError):
+        cache = ""
+    if os.path.basename(os.path.normpath(cache.replace("\\", "/"))).startswith("inlet"):
+        return "inlet"
+    return "nominal"
 
 
 def physics_for(df, params, level):
-    """Test-frame physics reference for `level`, same formulas as build_threshold_caches.py."""
+    """Test-frame physics reference for `level`, same formulas as build_threshold_caches.py
+    (and build_inlet_cache.py for 'inlet': every reference curve is the file's own inlet)."""
+    if level == "inlet":
+        inlet = df["Input Temperature (C)"].to_numpy(dtype=float)
+        return {"time": df["Time (s)"].to_numpy(dtype=float), "T_inner_phys": inlet.copy(),
+                "T_outer_phys": inlet.copy(), "T_avg_line_phys": inlet.copy(), "T_avg_volume_phys": inlet.copy()}
     from physics_reference import from_frame
     nom = from_frame(df, params=params)
     if level == "nominal":

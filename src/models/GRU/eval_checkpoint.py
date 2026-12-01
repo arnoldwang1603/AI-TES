@@ -68,7 +68,7 @@ KEYS = {
     "tavg_mask": "TAVG_MASK",                           # H2 (Round 10)
     "tinner_mask": "TINNER_MASK",                       # new-data rerun (2026-11-18)
     "relabel_csv": "RELABEL_CSV",                       # A4 (Round 10)
-    "loss_w0_mode": "LOSS_W0_MODE",
+    "loss_w0_mode": "LOSS_W0_MODE", "loss_space": "LOSS_SPACE",   # LOSS_SPACE: Round 12
     "enc_widths": "ENC_WIDTHS", "h0_mode": "H0_MODE", "init_encoder": "INIT_ENCODER",
     "feat_cols": "FEAT_COLS",
     "early_step_weight": "EARLY_STEP_WEIGHT",
