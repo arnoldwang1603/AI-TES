@@ -1,6 +1,7 @@
 """Variant-aware Dataset and the data loader / manual split."""
 import os
 import glob
+import json
 import random
 
 import numpy as np
@@ -8,6 +9,7 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 from sklearn.preprocessing import MinMaxScaler
+from sklearn.model_selection import StratifiedShuffleSplit
 
 from .config import *
 
@@ -224,15 +226,132 @@ def _resolve_legacy_data_root(script_dir):
     return None
 
 
-def load_all_data():
+def _case_split_features(path):
+    """Small, raw-data summary used only to build a representative val split."""
+    df = pd.read_csv(path)
+    df.rename(columns={"T_ave (C)": "T_avg (C)"}, inplace=True)
+    input_col = ("Input Temperature (C)" if "Input Temperature (C)" in df.columns
+                 else "T_inner (C)")
+    input_t = pd.to_numeric(df[input_col], errors="coerce").dropna().to_numpy()
+    inner = pd.to_numeric(df["T_inner (C)"], errors="coerce").dropna().to_numpy()
+    if len(input_t) == 0 or len(inner) == 0:
+        raise ValueError(f"No usable temperature values in {path}")
+    delta = float(input_t[-1] - input_t[0])
+    direction = "up" if delta > 0.5 else ("down" if delta < -0.5 else "flat")
+    return direction, float(inner[0]), float(np.ptp(input_t))
+
+
+def _quartile_bins(values):
+    """Return stable 0..3 rank quartiles, including when values are tied."""
+    order = np.argsort(np.asarray(values), kind="stable")
+    bins = np.empty(len(order), dtype=int)
+    for rank, idx in enumerate(order):
+        bins[idx] = min(3, (4 * rank) // max(1, len(order)))
+    return bins
+
+
+def _default_manifest_path():
+    pct = int(round(100 * VALIDATION_FRAC))
+    name = (f"temperature_val_{VALIDATION_SPLIT_MODE}_{pct}pct_"
+            f"seed{VALIDATION_SPLIT_SEED}.json")
+    return os.path.join(BASE_DIR, "split_manifests", name)
+
+
+def _fixed_stratified_validation_split(raw_train_paths, train_dir):
+    """Create/reuse a traceable development-only split manifest.
+
+    Stratification covers trajectory direction, starting-temperature quartile,
+    and input-temperature-excursion quartile.  The locked test paths are not an
+    input to this function and therefore cannot leak into the split.
+    """
+    manifest_path = VALIDATION_MANIFEST_PATH or _default_manifest_path()
+    rel_to_abs = {
+        os.path.relpath(path, train_dir).replace(os.sep, "/"): path
+        for path in raw_train_paths
+    }
+
+    if os.path.isfile(manifest_path):
+        with open(manifest_path, "r", encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        expected = set(rel_to_abs)
+        train_rel = manifest.get("train", [])
+        val_rel = manifest.get("validation", [])
+        present = set(train_rel) | set(val_rel)
+        if present != expected or set(train_rel) & set(val_rel):
+            raise RuntimeError(
+                f"Validation manifest does not match the current development "
+                f"dataset: {manifest_path}. Refusing to silently change cases."
+            )
+        print(f"  Reusing validation manifest: {manifest_path}")
+        return ([rel_to_abs[p] for p in train_rel],
+                [rel_to_abs[p] for p in val_rel], manifest_path)
+
+    ordered = sorted(raw_train_paths)
+    summaries = [_case_split_features(path) for path in ordered]
+    directions = [row[0] for row in summaries]
+    initial_bins = _quartile_bins([row[1] for row in summaries])
+    excursion_bins = _quartile_bins([row[2] for row in summaries])
+    labels = [f"{d}|i{ib}|e{eb}" for d, ib, eb in
+              zip(directions, initial_bins, excursion_bins)]
+    strata_used = "direction + starting-temperature quartile + excursion quartile"
+
+    # Sparse 3-way strata cannot be split by sklearn.  Fall back gradually
+    # while retaining the most important physical distinctions.
+    def usable(candidate):
+        counts = {label: candidate.count(label) for label in set(candidate)}
+        n_val = int(round(len(candidate) * VALIDATION_FRAC))
+        return min(counts.values()) >= 2 and len(counts) <= n_val
+
+    if not usable(labels):
+        labels = [f"{d}|i{ib}" for d, ib in zip(directions, initial_bins)]
+        strata_used = "direction + starting-temperature quartile"
+    if not usable(labels):
+        labels = directions
+        strata_used = "direction"
+    if not usable(labels):
+        labels = ["all"] * len(ordered)
+        strata_used = "seeded random fallback"
+
+    n_validation = int(round(len(ordered) * VALIDATION_FRAC))
+    splitter = StratifiedShuffleSplit(
+        n_splits=1, test_size=n_validation,
+        random_state=VALIDATION_SPLIT_SEED,
+    )
+    train_idx, val_idx = next(splitter.split(np.zeros(len(ordered)), labels))
+    train_paths = sorted(ordered[i] for i in train_idx)
+    val_paths = sorted(ordered[i] for i in val_idx)
+
+    def rel(paths):
+        return [os.path.relpath(p, train_dir).replace(os.sep, "/") for p in paths]
+
+    manifest = {
+        "protocol": "fixed_stratified_development_split_v1",
+        "seed": VALIDATION_SPLIT_SEED,
+        "validation_fraction": VALIDATION_FRAC,
+        "strata": strata_used,
+        "development_case_count": len(ordered),
+        "train": rel(train_paths),
+        "validation": rel(val_paths),
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(manifest_path)), exist_ok=True)
+    with open(manifest_path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2)
+    print(f"  Created validation manifest: {manifest_path}")
+    return train_paths, val_paths, manifest_path
+
+
+def load_all_data(*, validation_only=False):
+    if validation_only and (MANUAL_SPLIT_ENABLED or VALIDATION_SPLIT_MODE != "stratified"):
+        raise ValueError("Validation-only loading requires the fixed stratified split")
     script_dir = BASE_DIR
 
-    new_root = _resolve_new_data_root(script_dir)
+    new_root = (os.environ["TES_DATA_ROOT"] if validation_only
+                else _resolve_new_data_root(script_dir))
     data_root = None
     if new_root is not None:
         train_dir = os.path.join(new_root, "training_data", TRAIN_SUBDIR)
         test_dir = os.path.join(new_root, "tests", TEST_SUBDIR)
-        if not os.path.isdir(train_dir) or not os.path.isdir(test_dir):
+        if not os.path.isdir(train_dir) or (not validation_only and not os.path.isdir(test_dir)):
             print(f"WARNING: new dataset root resolved to:\n    {new_root}")
             print(f"  but TRAIN_SUBDIR='{TRAIN_SUBDIR}' or TEST_SUBDIR='{TEST_SUBDIR}'")
             print(f"  do not exist there. Falling back to legacy layout.")
@@ -243,6 +362,8 @@ def load_all_data():
     if new_root is not None:
         data_source = "NEW (2026-04-26 upload)"
     else:
+        if validation_only:
+            raise RuntimeError("Validation-only loading requires the corrected data root")
         legacy_root = _resolve_legacy_data_root(script_dir)
         if legacy_root is None:
             print("ERROR: neither new nor legacy data directory found.")
@@ -258,8 +379,8 @@ def load_all_data():
 
     raw_train_paths = sorted(glob.glob(os.path.join(train_dir, "**", "*.csv"),
                                        recursive=True))
-    raw_test_paths = sorted(glob.glob(os.path.join(test_dir, "**", "*.csv"),
-                                      recursive=True))
+    raw_test_paths = [] if validation_only else sorted(
+        glob.glob(os.path.join(test_dir, "**", "*.csv"), recursive=True))
     print(f"  CSVs in train_dir : {len(raw_train_paths)}")
     print(f"  CSVs in test_dir  : {len(raw_test_paths)}")
     if not raw_train_paths:
@@ -326,6 +447,17 @@ def load_all_data():
         print(f"      train ({n_train:>3}) = "
               f"{n_train / n_trainval * 100:5.1f}% of train+val   "
               f"(target {(1 - INNER_VAL_FRAC) * 100:.0f}%)")
+    elif VALIDATION_SPLIT_MODE == "stratified":
+        # Fixed representative split within the development folder.  The
+        # separate 70-case test folder remains locked and untouched.
+        actual_train_paths, val_paths, manifest_path = \
+            _fixed_stratified_validation_split(raw_train_paths, train_dir)
+        test_paths = raw_test_paths
+        print("\nFIXED STRATIFIED development split:")
+        test_label = "skipped" if validation_only else str(len(test_paths))
+        print(f"  train: {len(actual_train_paths)}, val: {len(val_paths)}, "
+              f"locked test: {test_label}")
+        print(f"  split seed: {VALIDATION_SPLIT_SEED}; manifest: {manifest_path}")
     else:
         # Folder-as-given (legacy behaviour). 95/5 split inside train_dir;
         # test_dir is taken whole.
@@ -353,7 +485,8 @@ def load_all_data():
     train_dfs = [(pd.read_csv(f), _case_id(f)) for f in actual_train_paths]
     print("Loading validation data...")
     val_dfs = [(pd.read_csv(f), _case_id(f)) for f in val_paths]
-    print("Loading test data...")
+    if not validation_only:
+        print("Loading test data...")
     test_dfs = [(pd.read_csv(f), _case_id(f)) for f in test_paths]
 
     # Sanity: case_ids must be globally unique across train/val/test

@@ -20,7 +20,8 @@ from .runio import *
 # ============================================================
 # 8. Training (variant-aware)
 # ============================================================
-def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
+def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params, *,
+                radial_references=None):
     print(f"\n--- Building datasets for variant '{variant}' ---")
     train_datasets = [ThermalDataset(df, variant, scaler=scaler, file_name=fn)
                       for df, fn in train_dfs]
@@ -28,6 +29,17 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
                     for df, fn in val_dfs]
     test_datasets = [ThermalDataset(df, variant, scaler=scaler, file_name=fn)
                      for df, fn in test_dfs]
+
+    if radial_references is not None:
+        if (variant != "abs_sliding" or TINNER_MODE != "anchor"
+                or OTHER_CH_MODE != "abs" or USE_SPATIAL_ANCHOR):
+            raise ValueError("Radial references require the unbounded abs_sliding anchor")
+        for dataset in train_datasets + val_datasets + test_datasets:
+            reference = torch.as_tensor(radial_references[dataset.file_name],
+                                        dtype=dataset.X.dtype)
+            if reference.shape != (*dataset.X.shape[:-1], 2):
+                raise ValueError(f"Misaligned radial reference for {dataset.file_name}")
+            dataset.X = torch.cat([dataset.X, reference], dim=-1)
 
     pin = (DEVICE.type == "cuda")
     train_loader = DataLoader(ConcatDataset(train_datasets),
@@ -45,6 +57,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
         encoder=variant_to_encoder(variant),
         window_size=WINDOW_SIZE,
     ).to(DEVICE)
+    model.radial_reference = radial_references is not None
 
     # ---- Modern RNN init: orthogonal weight_hh for the main GRU (Chen 2019) ----
     if ORTHOGONAL_INIT_RECURRENT:
@@ -101,7 +114,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
     any_pinn_active = (SMOOTH_TO_WEIGHT > 0.0 or SMOOTH_TA_WEIGHT > 0.0 or
                        EARLY_SMOOTH_TO_WEIGHT > 0.0 or EARLY_SMOOTH_TA_WEIGHT > 0.0 or
                        PINN_ENERGY_WEIGHT > 0.0)
-    if any_pinn_active and not is_inverse(variant):
+    if (any_pinn_active or VAL_METRIC == "raw_mae") and not is_inverse(variant):
         _i = {c: ThermalDataset.BASE_COLS.index(c) for c in
               ("T_inner (C)", "T_outer (C)", "T_avg (C)")}
         model.raw_affine = tuple(
@@ -137,6 +150,8 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
               f"{PINN_BALANCE_RATIO:g}, epoch updates from ep{PINN_BALANCE_START}")
     if VAL_METRIC == "data":
         print(f"[{variant}] validation / checkpointing on the DATA loss only")
+    elif VAL_METRIC == "raw_mae":
+        print(f"[{variant}] validation / checkpointing on equal-channel raw-C MAE")
 
     print(f"[{variant}] loss weights (T_inner,T_outer,T_avg) = {LOSS_WEIGHTS}")
 
@@ -203,6 +218,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
     )
 
     best_val = float('inf')
+    best_val_channels = None
     best_epoch = 0
     total_epoch = 0
     early = 0
@@ -222,6 +238,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
                 optimizer.load_state_dict(resume['optimizer_state'])
                 scheduler.load_state_dict(resume['scheduler_state'])
                 best_val = resume['best_val']
+                best_val_channels = resume.get('best_val_channels')
                 best_epoch = resume['best_epoch']
                 early = resume['early_stop_counter']
                 total_epoch = resume['total_epoch']
@@ -405,6 +422,8 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
         # ---- Validation Phase (Autoregressive Rollout across Full Horizon) ----
         model.eval()
         vloss = 0.0
+        val_raw_sum = np.zeros(3, dtype=np.float64)
+        val_raw_count = 0
         with torch.no_grad():
             for batch in val_loader:
                 inputs, targets, _, init_conds, win_obs, *_ = [
@@ -418,8 +437,30 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
                 vl = weighted_loss(preds, targets,
                                    raw_affine=getattr(model, 'raw_affine', None),
                                    model=model)
-                vloss += vl.loss_data if VAL_METRIC == "data" else vl.item()
-        avg_val = vloss / max(1, len(val_loader))
+                if VAL_METRIC != "raw_mae":
+                    vloss += vl.loss_data if VAL_METRIC == "data" else vl.item()
+
+                # Convert normalized prediction errors to degrees Celsius.
+                # Channel order is [T_inner, T_outer, T_avg]. The scaler's
+                # additive offset cancels in an error, so |p-y|/scale is the
+                # physical-space absolute error.
+                affine = getattr(model, 'raw_affine', None)
+                if affine is not None:
+                    scales = preds.new_tensor([item[0] for item in affine])
+                    raw_abs = torch.abs(preds - targets) / scales.view(1, 1, -1)
+                    val_raw_sum += raw_abs.sum(dim=(0, 1)).cpu().numpy()
+                    val_raw_count += raw_abs.shape[0] * raw_abs.shape[1]
+
+        if val_raw_count:
+            val_raw_channels = val_raw_sum / val_raw_count
+        else:
+            val_raw_channels = np.full(3, np.nan)
+        if VAL_METRIC == "raw_mae":
+            if not val_raw_count:
+                raise RuntimeError("raw_mae validation requires raw affine scales")
+            avg_val = float(np.mean(val_raw_channels))
+        else:
+            avg_val = vloss / max(1, len(val_loader))
         val_hist.append(avg_val)
 
         # ---- PINN loss-ratio balancing (Arms Z2-Z5) ----
@@ -442,6 +483,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
         total_epoch = epoch + 1
         if avg_val < best_val:
             best_val = avg_val
+            best_val_channels = val_raw_channels.tolist() if val_raw_count else None
             best_epoch = epoch + 1
             early = 0
             torch.save(model.state_dict(), ckpt_path)
@@ -451,6 +493,11 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
         if (epoch + 1) % 10 == 0:
             phase = 'warmup' if in_warmup else 'main  '
             pinn_str = ""
+            val_channel_str = ""
+            if val_raw_count:
+                val_channel_str = (f" | VAL_C: Ti={val_raw_channels[0]:.4f} "
+                                   f"To={val_raw_channels[1]:.4f} "
+                                   f"Ta={val_raw_channels[2]:.4f}")
             if any_pinn_active:
                 avg_sto = epoch_smooth_to_loss / num_batches
                 avg_sta = epoch_smooth_ta_loss / num_batches
@@ -464,7 +511,8 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
                     pinn_str += f" | DWA: w1={model.dwa_w1:.3f} w2={model.dwa_w2:.3f} w3={model.dwa_w3:.3f}"
                 
             print(f"[{variant}] epoch {epoch + 1:>4} ({phase}): "
-                  f"train={avg_train:.4f}  val={avg_val:.4f}{pinn_str}  "
+                  f"train={avg_train:.4f}  val={avg_val:.4f}"
+                  f"{val_channel_str}{pinn_str}  "
                   f"lr={cur_lr:.2e}  tf={tf_prob_train:.3f}  "
                   f"best={best_val:.4f} @ ep{best_epoch}")
 
@@ -478,6 +526,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
                     'optimizer_state': optimizer.state_dict(),
                     'scheduler_state': scheduler.state_dict(),
                     'best_val': best_val,
+                    'best_val_channels': best_val_channels,
                     'best_epoch': best_epoch,
                     'early_stop_counter': early,
                     'total_epoch': total_epoch,
@@ -511,6 +560,7 @@ def train_model(variant, train_dfs, val_dfs, test_dfs, scaler, params):
 
     # Restore best model weights
     model.load_state_dict(torch.load(ckpt_path, map_location=DEVICE))
+    model.best_val_channels = best_val_channels
     print(f"[{variant}] restored best (val={best_val:.6f} @ ep{best_epoch} / "
           f"{total_epoch} total) from {ckpt_path}")
 

@@ -35,7 +35,7 @@ Upward PINN Regularization Ladder (Built on Arm U Asymmetric Backbone):
   X  asym_pinn_strg  Level 3 (8.0x - Strong Diffusive Enforcement: to=0.08, ta=0.16).
   Y  asym_pinn_extr  Level 4 (20.0x - Extreme Regularization Stress Test: to=0.20, ta=0.40).
 
-PINN Magnitude Arms (2026-09-22, built on Arm O's I-baseline, W=10, seed 7):
+PINN Magnitude Arms (built on Arm I baseline, W=10):
   Z1 pinn_norm       O's curvature penalty, averaged over its decay window
                      instead of the full horizon (~220x dilution fix);
                      fixed weights to=0.08 ta=0.16 (X level).
@@ -43,6 +43,10 @@ PINN Magnitude Arms (2026-09-22, built on Arm O's I-baseline, W=10, seed 7):
                      (dTa = a(Ti-Ta) + b(To-Ta) + c, fit on train), curvature
                      OFF, weight auto-balanced to L_PINN = r * L_data with
                      r = 0.25 / 0.5 / 0.75 / 1.0. Validation on data loss only.
+  Z05 energy_bal     Follow-up after the 2026-11 representative-split benchmark:
+                     same energy residual, balanced to 0.05 x data loss. This
+                     fills the untested gap between Z1's ~0.004 contribution
+                     and Z2's harmful 0.25 contribution.
   Run first:  python check_energy_fit.py   (gate: see its printed verdict)
 
 Usage:
@@ -291,9 +295,16 @@ _Z_ENERGY_BASE = dict(ANCHOR_LEAD="1",
                       PINN_ENERGY_WEIGHT="1.0",
                       PINN_BALANCE_START="60",
                       VAL_METRIC="data")
-# Arms Z2-Z5: heat-flow residual balanced to 0.25 / 0.5 / 0.75 / 1.0 x data loss.
-for _arm, _ratio in (("Z2", "0.25"), ("Z3", "0.5"), ("Z4", "0.75"), ("Z5", "1.0")):
+# Energy-balance arms: weighted contribution relative to the data loss.
+for _arm, _ratio in (("Z05", "0.05"), ("Z2", "0.25"), ("Z3", "0.5"),
+                     ("Z4", "0.75"), ("Z5", "1.0")):
     ARMS[_arm] = dict(_Z_ENERGY_BASE, PINN_BALANCE_RATIO=_ratio)
+
+# Same training objective as Z05. The only experimental change is selecting
+# the best checkpoint by equal-channel MAE in physical Celsius, which matches
+# the final reported overall MAE.
+ARMS["Z05M"] = dict(_Z_ENERGY_BASE, PINN_BALANCE_RATIO="0.05",
+                    VAL_METRIC="raw_mae")
 
 DEFAULT_SEEDS = "7,42"
 
@@ -391,7 +402,10 @@ def main():
             if dry:
                 print(f"  (dry run) would launch arm {arm} with {cfg}")
                 continue
-            log_path = os.path.join(LOG_DIR, f"fix-{arm}.log")
+            dataset_tag = os.environ.get("DATASET_TAG", "").strip()
+            log_name = (f"fix-{arm}-{dataset_tag}.log" if dataset_tag
+                        else f"fix-{arm}.log")
+            log_path = os.path.join(LOG_DIR, log_name)
             print(f"  console -> {log_path}")
             t0 = time.time()
             with open(log_path, "a", encoding="utf-8", errors="replace") as fh:

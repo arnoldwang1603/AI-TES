@@ -428,7 +428,10 @@ def test_model(variant, model, test_datasets, output_dir, set_name):
         plt.xlabel("Time (s)")
         plt.ylabel("Temperature (C)")
         plt.title(f"[{variant}] Prediction - {case_id}")
-        plt.legend(fontsize=8)
+        # Keep the legend and metric summary outside the data axes. Previously
+        # both defaulted to the upper-left and obscured one another.
+        plt.subplots_adjust(right=0.76)
+        plt.legend(fontsize=8, loc='upper left', bbox_to_anchor=(1.01, 1.0))
 
         info_lines = [f"Channels: {'|'.join(channel_names)}"]
         for ch in channel_names:
@@ -438,11 +441,10 @@ def test_model(variant, model, test_datasets, output_dir, set_name):
         info_lines.append(
             f"Overall: MAPE={metric_row['MAPE_Overall (%)']:.2f}%  "
             f"R^2={metric_row['R2_Overall']:.4f}")
-        plt.text(0.02, 0.98, '\n'.join(info_lines),
+        plt.text(1.01, 0.58, '\n'.join(info_lines),
                  transform=plt.gca().transAxes, verticalalignment='top',
                  bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5),
                  fontsize=8)
-        plt.tight_layout()
         out_path = os.path.join(case_plots_dir,
                                 f"plot_{safe_id.replace('.csv', '.png')}")
         plt.savefig(out_path, dpi=150, bbox_inches='tight')

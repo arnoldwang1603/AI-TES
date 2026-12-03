@@ -285,6 +285,12 @@ def _rollout_sliding(model, inputs, targets, hidden, batch_size,
             tin_s = ka * inputs[:, t_a, IDX_INP] + kb + kc * pred_t[:, 0]
             pred_t = torch.cat([tin_s.unsqueeze(1), pred_t[:, 1:]], dim=1)
 
+        if getattr(model, "radial_reference", False):
+            # References are aligned to the target row (t+1). Only the
+            # original five features enter the GRU window.
+            corrected = pred_t[:, 1:] + inputs[:, t, FEAT_DIM:FEAT_DIM + 2]
+            pred_t = torch.cat([pred_t[:, :1], corrected], dim=1)
+
         # Arm N: Convex Spatial Bounding for T_avg (bounds T_avg between T_outer and T_inner)
         if USE_SPATIAL_ANCHOR:
             beta = torch.sigmoid(pred_t[:, 2])

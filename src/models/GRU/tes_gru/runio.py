@@ -100,12 +100,18 @@ def save_run_config_snapshot():
         'input_dims': INPUT_DIMS,
         'latest_params': LATEST_PARAMS,
         'data': {
+            'dataset_tag': DATASET_TAG or None,
+            'resolved_root_override': os.environ.get('TES_DATA_ROOT') or None,
             'train_subdir': TRAIN_SUBDIR,
             'test_subdir': TEST_SUBDIR,
             'manual_split_enabled': MANUAL_SPLIT_ENABLED,
             'outer_test_frac': OUTER_TEST_FRAC,
             'inner_val_frac': INNER_VAL_FRAC,
             'split_seed': SPLIT_SEED,
+            'validation_split_mode': VALIDATION_SPLIT_MODE,
+            'validation_fraction': VALIDATION_FRAC,
+            'validation_split_seed': VALIDATION_SPLIT_SEED,
+            'validation_manifest_path': (VALIDATION_MANIFEST_PATH or None),
         },
         'persistence': {
             'resume_enabled': RESUME_ENABLED,

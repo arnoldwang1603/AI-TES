@@ -146,10 +146,14 @@ PINN_SCALE_MIN, PINN_SCALE_MAX = 1e-3, 1e6
 #   training set at startup. Penalty = mean(residual^2) / sigma_fit^2.
 PINN_ENERGY_WEIGHT = float(os.environ.get("PINN_ENERGY_WEIGHT", "0"))
 
-# Validation / checkpoint metric: "total" (legacy: full training objective
-# incl. PINN) or "data" (data term only -- required when PINN weights move).
+# Validation / checkpoint metric:
+#   "total"   = full training objective including PINN terms (legacy)
+#   "data"    = weighted data term in normalized space
+#   "raw_mae" = equal-channel MAE in physical Celsius, matching the reported
+#               overall test metric.
 VAL_METRIC = os.environ.get("VAL_METRIC", "total")
-assert VAL_METRIC in ("total", "data"), f"VAL_METRIC must be total/data, got {VAL_METRIC!r}"
+assert VAL_METRIC in ("total", "data", "raw_mae"), \
+    f"VAL_METRIC must be total/data/raw_mae, got {VAL_METRIC!r}"
 
 # Arm P: Progressive Rollout Horizon Curriculum (Short-to-Long BPTT)
 CURRICULUM_WARMUP_EPOCHS = int(os.environ.get("CURRICULUM_WARMUP_EPOCHS", "0"))
@@ -211,6 +215,21 @@ def teacher_forcing_prob(epoch):
 # Default variants run in a fresh sweep
 VARIANTS = [v.strip() for v in
             os.environ.get("VARIANTS", "abs_sliding").split(",") if v.strip()]
+
+# Validation protocol.  "legacy" preserves Yash's original first-5%-by-path
+# split.  "stratified" creates (and then reuses) a fixed manifest sampled from
+# the development folder; the separate 70-case test folder is never modified.
+VALIDATION_SPLIT_MODE = os.environ.get("VALIDATION_SPLIT_MODE", "legacy")
+assert VALIDATION_SPLIT_MODE in ("legacy", "stratified"), \
+    f"VALIDATION_SPLIT_MODE must be legacy/stratified, got {VALIDATION_SPLIT_MODE!r}"
+VALIDATION_FRAC = float(os.environ.get("VALIDATION_FRAC", "0.20"))
+assert 0.01 <= VALIDATION_FRAC <= 0.50, \
+    f"VALIDATION_FRAC must be in [0.01, 0.50], got {VALIDATION_FRAC}"
+VALIDATION_SPLIT_SEED = int(os.environ.get("VALIDATION_SPLIT_SEED", "42"))
+VALIDATION_MANIFEST_PATH = os.environ.get("VALIDATION_MANIFEST_PATH", "")
+DATASET_TAG = os.environ.get("DATASET_TAG", "").strip()
+assert not DATASET_TAG or all(c.isalnum() or c in "-_" for c in DATASET_TAG), \
+    f"DATASET_TAG may contain only letters, numbers, '-' and '_': {DATASET_TAG!r}"
 
 
 # Per-variant model OUTPUT channel labels
@@ -300,11 +319,22 @@ if PINN_BALANCE_RATIO > 0.0:
     RUN_NAME_BASE += f"_pbal{PINN_BALANCE_RATIO:g}"
 if VAL_METRIC == "data":
     RUN_NAME_BASE += "_valData"
+elif VAL_METRIC == "raw_mae":
+    RUN_NAME_BASE += "_valRawMAE"
 
 if CURRICULUM_WARMUP_EPOCHS > 0:
     RUN_NAME_BASE += f"_currEp{CURRICULUM_WARMUP_EPOCHS}_minH{CURRICULUM_MIN_HORIZON}"
 if WARMUP_STEPS > 0:
     RUN_NAME_BASE += f"_warmup{WARMUP_STEPS}"
+
+if VALIDATION_SPLIT_MODE != "legacy":
+    _val_pct = int(round(100 * VALIDATION_FRAC))
+    RUN_NAME_BASE += (f"_val-{VALIDATION_SPLIT_MODE}{_val_pct}"
+                      f"-s{VALIDATION_SPLIT_SEED}")
+if DATASET_TAG:
+    # Prevent a corrected-data run from resuming a checkpoint trained on an
+    # older dataset that otherwise has the same model hyperparameters.
+    RUN_NAME_BASE += f"_data-{DATASET_TAG}"
 
 RUN_NAME = RUN_NAME_BASE
 RUNS_ROOT_DIR = "runs"
@@ -340,7 +370,9 @@ NEW_DATA_ROOT_CANDIDATES = [
     ),
 ]
 
-NEW_DATA_ROOT_ABSOLUTE = "/home/cymaker/gru_project/data_temp"
+NEW_DATA_ROOT_ABSOLUTE = os.environ.get(
+    "TES_DATA_ROOT", "/home/cymaker/gru_project/data_temp"
+)
 
 LEGACY_TRAIN_REL = os.path.join("data", "data_in_10s")
 LEGACY_TEST_REL = os.path.join("data", "test_in_10s")
