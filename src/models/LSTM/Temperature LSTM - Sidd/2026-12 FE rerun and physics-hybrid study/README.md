@@ -98,7 +98,7 @@ Question: does an ML model earn its place next to a cheap physics model? Nothing
 
 ## 5. Results
 
-Errors are mean absolute error over the 1,440 time steps, in °C. Tables: [`results/results_table.csv`](results/results_table.csv), [`results/results_tuned_table.csv`](results/results_tuned_table.csv), [`results/normalization_table.csv`](results/normalization_table.csv); per-run JSON in `results/`.
+Errors are mean absolute error over the 1,440 time steps, in °C. Tables: [`results/results_table.csv`](results/results_table.csv), [`results/results_tuned_table.csv`](results/results_tuned_table.csv). The normalization results are in [`../2026-12 normalization study/`](../2026-12%20normalization%20study/README.md); per-run JSON in `results/`.
 
 ### 5.1 Physics level (default settings, 245 training cases)
 
@@ -230,7 +230,6 @@ USE_CACHE=use_cache_full python prep_from_data.py ../data
 bash run_paper.sh                 # 100 runs + tuning sweep + normalization (needs many cores; ~2 h on 48)
 bash run_tuned.sh                 # tuned baseline and hybrid, 35 runs
 python summarize_paper.py use_runs_paper ../results/results_table.csv
-python summarize_norm.py norm_runs_full ../results/normalization_table.csv
 python make_case_gallery.py use_runs_paper ../data/test ../cases
 python make_figures.py ../figures ../results/results_table.csv norm_runs_full use_runs_tune ../results/results_tuned_table.csv
 ```
