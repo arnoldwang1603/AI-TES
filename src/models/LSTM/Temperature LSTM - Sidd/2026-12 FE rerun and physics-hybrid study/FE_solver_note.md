@@ -14,13 +14,3 @@ temperature-dependent k(T) and cp(T) of the concrete lag behind the real values.
 
 With constant material properties the 1-D model and the FE run agree to 0.006 C, so the gap comes from the property updating.
 The exact option costs about 160 s per case instead of 110 s (2 cores).
-
-**Open.** Our rerun of their deck (with quasi) matches the database exactly on the low-temperature case but differs by 0.13-0.80 C
-on hotter ones. Their Ansys version or run settings may differ; not confirmed. The convection database has not been checked.
-
-**Ask them.** "Our transient thermal deck uses thopt,quasi,0.05. Was that intentional? With full updating the outer-wall
-temperature changes by 0.3-0.9 C on the cases we checked. Which Ansys version and solver settings generated the database?"
-In Mechanical the setting should be under Analysis Settings > Nonlinear Controls > Nonlinear Formulation (not verified).
-
-**Our decision.** Do not use quasi. Runs now use `thopt,full` (`PhysTFv4/v2/make_deck.py`); the temperature-input database
-is being regenerated that way.
