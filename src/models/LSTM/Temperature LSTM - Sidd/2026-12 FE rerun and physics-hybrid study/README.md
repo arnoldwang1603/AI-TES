@@ -176,9 +176,24 @@ Four test cases ("Type 9" files) have jagged input temperature histories. LSTM o
 
 ### 5.6 Normalization / prediction-target comparison
 
-![Normalization](figures/fig5_normalization.png)
+**What was varied.** In every variant the same network is trained on the same data; only the quantity it predicts changes. The network output `y` is converted to a temperature as `T_hat = R + S·y`, so training uses the target `y = (T − R) / S`, with a reference `R` and a scale `S`. `R` and `S` use only training-set statistics (mean or standard deviation) and are applied unchanged to validation and test data. Figure 5a shows the resulting target for three test cases; the formulas are in the panel titles and in [`code/norm_exp.py`](code/norm_exp.py).
 
-*Figure 5.* LSTM-only test error (outer wall) for eight input/output scalings, ordered by validation error.
+![Normalization targets](figures/fig5a_normalization_targets.png)
+
+*Figure 5a.* Training target of each variant, outer wall, for three test cases with different input ranges (colours as in the first panel). Axes are independent.
+
+What the targets look like:
+- Variants that subtract `T_in` (`T − T_in`, both divide-by variants) start at 0 and give targets of one sign. The three cases have the same shape but different amplitudes (about 0.3 to 3 for `T − T_in`).
+- Raw temperature leaves a per-case offset in the target (about −1.5 to +1.1 here).
+- Subtracting `T_0` gives targets that start at 0 and rise; the amplitude differs by a factor of about 10 between cases (about 0.4 to 4.7).
+- Scaling by the case swing `max|T_in − T_0| + 10` brings the `T_0`-referenced amplitudes closer together (about 0.35 to 0.67); with `T_in` as reference the shapes cross over.
+- With the physics reference, `y` is the physics error in units of its own training standard deviation (the physical error is a few hundredths of a °C).
+
+**Results.** 5 training seeds per variant, 245 training cases, 70 test cases. Validation score `J = 0.2·inner + 0.4·outer + 0.4·average` (validation error).
+
+![Normalization results](figures/fig5b_normalization_results.png)
+
+*Figure 5b.* Validation score and test error per variant. One dot per seed, black bar = mean. Rows ordered by mean validation score. Log scale.
 
 | Rank (by val.) | Prediction target | Val. J | Test inner | Test outer (± sd) | Test avg (± sd) |
 |---|---|---|---|---|---|
@@ -192,7 +207,13 @@ Four test cases ("Type 9" files) have jagged input temperature histories. LSTM o
 | 8 | swing-scaled (T − T_0) | 4.539 | 19.636 | 7.16 ± 0.46 | 9.56 ± 0.54 |
 | 9 | swing-scaled (T − T_in) | 5.768 | 0.161 | 15.8 ± 1.1 | 11.8 ± 0.79 |
 
-Subtracting the input temperature (T − T_in) and dividing by it in kelvin are the best no-physics targets and are statistically tied (the seed spread on test error is large). Absolute temperature and T − T_0 are worse on the inner wall; the swing-scaled targets are clearly worse. Every no-physics target is thousands of times worse than a physics reference. Validation J is used for ranking; the test outer-wall error is lowest for T − T_0, which is within the seed spread.
+Observations:
+- **Inner wall.** Variants whose reference is `T_in` give 0.06 to 0.16 °C. Variants without it (raw temperature, `T − T_0`, swing-scaled `T − T_0`) give 2.3 to 19.6 °C. The inner-side output follows the input temperature closely, so a reference that contains it removes most of the signal.
+- **Outer wall and average.** Six variants (everything except the two swing-scaled ones) give 3.4 to 6.2 °C on the outer wall. The seed-to-seed standard deviation is 1 to 2 °C, so these means overlap. `T − T_0` has the lowest test mean (3.44 °C) but ranks 5th on validation; absolute temperature (4.66 °C) ranks 7th on validation and has a lower outer-wall test mean than `T − T_in` (6.15 °C). Validation rank does not order the outer-wall test error among these six.
+- **Swing scaling.** Both swing-scaled variants have narrow seed spread but higher error (7.2 and 15.8 °C outer wall).
+- **Loss units.** Measuring the loss in °C instead of normalized units (`T − T_in` vs `T − T_in, loss in °C`) changes the outer-wall mean from 6.15 to 5.76 °C, within the seed spread.
+- **Physics reference.** The last row (full 1-D reference) is about three orders of magnitude below every variant without physics on the outer wall and average.
+- **Not covered.** One network size and one training length (180 epochs) per variant; no per-variant hyperparameter tuning; one dataset and geometry.
 
 ### 5.7 Per-test-case results
 
@@ -247,6 +268,7 @@ python summarize_paper.py use_runs_paper ../results/results_table.csv
 python summarize_norm.py norm_runs_full ../results/normalization_table.csv
 python make_case_gallery.py use_runs_paper ../data/test ../cases
 python make_figures.py ../figures ../results/results_table.csv norm_runs_full use_runs_tune ../results/results_tuned_table.csv
+python make_fig_norm.py ../figures norm_runs_full
 ```
 The scripts were run from `PhysTFv4/v2` in the author's project folder on a lab server (48 cores, one CPU thread per run) and expect that layout; they have not been rerun from this repo copy. Per-case prediction files (`*_pred.npz`, about 270 MB) are not committed; rerun with `USE_SAVEPRED=1` to regenerate them.
 
@@ -255,7 +277,7 @@ The scripts were run from `PhysTFv4/v2` in the author's project folder on a lab 
 | Path | What it is |
 |---|---|
 | `FE_solver_note.md` | one-page note for the FE team on the quasi setting |
-| `figures/` | fig1 FE solver setting · fig2 physics levels · fig3 data needed · fig4 extrapolation · fig5 normalization · fig6 baseline sweep · fig7 noisy inputs |
+| `figures/` | fig1 FE solver setting · fig2 physics levels · fig3 data needed · fig4 extrapolation · fig5a normalization targets · fig5b normalization results · fig6 baseline sweep · fig7 noisy inputs |
 | `cases/` | per-test-case graphs (`img/`), `per_case_errors.csv`, gallery `README.md`, `noisy_vs_other_outer.csv` |
 | `data/train, val, test` | regenerated FE database (245 / 64 / 70 CSVs); `manifest.csv` |
 | `results/results_table.csv` | all 20 default-setting settings, mean ± sd over 5 seeds (alone / hybrid / median / no-validation-selection) |
@@ -271,7 +293,7 @@ The scripts were run from `PhysTFv4/v2` in the author's project folder on a lab 
 | `code/make_deck.py`, `fe_batch.py`, `regen.py`, `retarget.py` | build Ansys decks (forces `thopt,full`), batch-run, assemble and retarget |
 | `code/run_fe.sh`, `run_regen.sh`, `run_paper.sh`, `run_tuned.sh` | run scripts |
 | `code/fe_compare.py`, `fe_full_check.py` | FE vs database vs 1-D comparisons behind section 2 |
-| `code/summarize_paper.py`, `summarize_norm.py`, `make_figures.py`, `make_case_gallery.py`, `timing.py` | tables, figures, gallery, timing |
+| `code/summarize_paper.py`, `summarize_norm.py`, `make_figures.py`, `make_fig_norm.py`, `make_case_gallery.py`, `timing.py` | tables, figures, gallery, timing |
 | `code/config.py`, `dataset.py` | copied from PhysTFv4; used by `fv.py` |
 
 ## 10. Next steps

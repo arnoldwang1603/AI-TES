@@ -85,21 +85,6 @@ fig.suptitle('Extrapolation: trained on inputs below 400 °C, tested at 400 °C 
 fig.tight_layout(rect=(0, .11, 1, .95)); note(fig, 'Trained on 118 cases with input below 400 °C; tested on 37 cases at or above 400 °C. Mean of 5 training runs. Log scale.')
 fig.savefig(OUT + '/fig4_extrapolation.png', dpi=170); plt.close()
 
-# ---------- Fig 5: normalization ----------
-by = {}
-for f in glob.glob(NORM + '/*.json'): r = json.load(open(f)); by.setdefault(r['variant'], []).append(r)
-lab5 = {'diff_in': 'Subtract input temperature (T − Tin)', 'ratio_K': 'Divide by input temperature (kelvin)', 'diff_in_cel': 'T − Tin, loss measured in °C', 'diff_T0': 'Subtract starting temperature (T − T0)',
-        'ratio_in': 'Divide by input temperature (°C)', 'abs': 'Raw absolute temperature', 'swing_T0': 'Scale by swing, (T − T0)/(Tin − T0)', 'swing_in': 'Scale by swing, (T − Tin)/(Tin − T0)'}
-ks = sorted([k for k in by if k != 'steel'], key=lambda k: np.mean([r['val_J'] for r in by[k]]))
-fig, ax = plt.subplots(figsize=(11, 5.6)); m = [np.mean([r['test'][1] for r in by[k]]) for k in ks]; sd = [np.std([r['test'][1] for r in by[k]], ddof=1) for k in ks]
-b = ax.barh(range(len(ks)), m, xerr=sd, capsize=3, color=[BL if v < 10 else RD for v in m]); ax.set_yticks(range(len(ks))); ax.set_yticklabels([lab5[k] for k in ks]); ax.invert_yaxis()
-for i, v in enumerate(m): ax.text(v + sd[i] + .3, i, '%.1f' % v, va='center', fontsize=10)
-ax.set_xlabel('Test error on the concrete outer wall, °C (mean of 5 runs, whisker = ±1 sd)'); ax.set_xlim(0, 20)
-sr = [r['test'][1] for r in by['steel']]; ax.text(19.8, 2.0, 'With physics: 3 cells + LSTM 0.31 °C,\nfull 1-D + LSTM %.3f °C' % np.mean(sr), ha='right', va='center', fontsize=10, color=GN)
-ax.set_title('LSTM only: test error for eight input/output scalings (245 training cases)', fontsize=12, fontweight='normal', loc='left')
-fig.tight_layout(rect=(0, .1, 1, 1)); note(fig, 'Mean of 5 training runs; whiskers ±1 sd. Rows ordered by validation error, best first.')
-fig.savefig(OUT + '/fig5_normalization.png', dpi=170); plt.close()
-
 # ---------- Fig 6: tuning ----------
 rs = [json.load(open(f)) for f in glob.glob(TUNE + '/*.json')]; J = lambda r: 0.2 * r['val'][0] + 0.4 * r['val'][1] + 0.4 * r['val'][2]; rs.sort(key=J)
 fig, ax = plt.subplots(1, 2, figsize=(13.5, 5.4), gridspec_kw={'width_ratios': [1.15, 1]})
