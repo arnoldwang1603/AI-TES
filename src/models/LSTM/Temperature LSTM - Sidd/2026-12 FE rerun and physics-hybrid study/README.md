@@ -1,33 +1,21 @@
 # FE rerun and physics-hybrid LSTM study (Dec 2026)
 
-Author: Sidd (UCI). Concrete thermal-energy-storage (TES) pipe, temperature-input cases. This folder holds everything behind the December 2026 results:
+Concrete thermal-energy-storage (TES) pipe, temperature-input cases. This folder holds everything behind the December 2026 results:
 the FE solver-setting finding, the regenerated FE dataset, the physics + LSTM study (5 seeds), a tuned LSTM baseline, the normalization comparison,
 per-test-case graphs, timing, and all code. It does **not** change anything else in this section (the older fitted LSTM and `best_model.pt` are untouched and were trained on the old data).
 
-## Start here (plain-language version)
-
-**The question.** Can a machine-learning model (an LSTM) replace a slow finite-element (FE) simulation of heat moving through a steel pipe wall into concrete? The model is given the water temperature over 4 hours and must predict the concrete temperature. We also tested whether a *hybrid* helps: a very simple physics calculation does the rough work and the LSTM only learns the correction.
-
-**The short answer.**
-1. *The FE database had a solver-setting issue* (about 1 °C off at the concrete outer wall). We reran all 379 cases with the exact setting. Everything here uses the corrected data.
-2. *For this simple pipe, a plain 1-D physics solver is already almost perfect* (0.02 °C error, 0.18 s per case, against about 160 s for exact Ansys). A hybrid adds nothing useful here, so this system cannot show the value of "solver + ML".
-3. *The LSTM alone can estimate typical cases* (about 0.4 to 0.7 °C error for a typical case), but it is unreliable: its average error is 5 to 6 °C, driven by four test cases with jagged input temperatures where it is off by about 88 °C.
-4. *Even very crude physics under the LSTM fixes most of that* (average error about 0.3 °C, robust to the jagged inputs, needs much less training data, extrapolates better). That benefit disappears once the physics is already accurate.
-5. *Next:* a geometry where simple physics fails (for example a finned pipe), and a fair comparison with a coarse-mesh FE run.
-
-**Terms used below.**
+## Definitions
 
 | Term | Meaning |
 |---|---|
-| Inner wall, outer wall, average | Three outputs of the database: the inner-side temperature (as the original database defines it; it stays close to the input temperature), the concrete outer-wall temperature, and the concrete average |
-| Error / test error | Mean absolute difference between prediction and the FE simulation over the 4-hour run, in °C, averaged over test cases. Lower is better |
-| Test cases | 70 FE simulations the model never saw during training |
-| LSTM only | The neural network with no physics help |
-| 3 cells, lumped, full 1-D | Physics solvers of increasing accuracy: 3 concrete slices, one concrete blob, and a full steel + concrete model |
-| Physics + LSTM | The LSTM learns a correction to the physics output |
-| Seeds, ± | Each setting was trained 5 times with different random starts; ± is the spread between those runs |
-| Median case | The typical test case (half do better, half worse); the mean is pulled up by a few very bad cases |
-| Log scale | On charts marked "log scale" each gridline is 10 times the one below it, so a short bar can be 1000 times better than a tall one. Numbers are printed on the bars |
+| Inner wall, outer wall, average | The three database outputs: inner-side temperature (as the original database defines it), concrete outer-wall temperature, concrete average |
+| Test error | Mean absolute difference from the FE simulation over the 4 h run, in °C, averaged over the 70 test cases |
+| LSTM only | Network with no physics model |
+| Lumped, 3 cells, full 1-D | Physics solvers: one concrete node; 3 concrete cells; steel + concrete (the FE geometry) |
+| Physics + LSTM | The LSTM predicts a correction to the physics solver output |
+| Seeds, ± | Each setting was trained 5 times with different random seeds; ± is the standard deviation across them |
+| Median case | Median over test cases (the mean is pulled up by a few large errors) |
+| Log scale | Axis where each gridline is 10 times the one below; values are printed on the marks |
 
 ---
 
@@ -54,7 +42,7 @@ How it was found: the 1-D model (`code/steel1d.py`, nothing fitted: geometry and
 
 ![FE solver setting](figures/fig1_fe_solver_setting.png)
 
-**What this shows:** the top plots show that the three curves look identical, but the bottom plots show that the FE team database (red) drifts by up to about 1.8 °C from the exact FE answer, while our simple 1-D solver (blue) stays within 0.03 °C of it.
+*Figure 1.* Outer-wall temperature (top) and difference from exact FE (bottom) for the FE database (`thopt,quasi`) and the 1-D solver, on two cases.
 
 Outer-wall mean absolute difference vs exact FE, °C (Ansys 2025 R2, our reruns):
 
@@ -116,7 +104,7 @@ Errors are mean absolute error over the 1,440 time steps, in °C. Tables: [`resu
 
 ![Physics levels](figures/fig2_physics_levels.png)
 
-**What this shows:** each group of bars is one kind of physics underneath the LSTM. Grey is that physics alone, blue is physics plus LSTM. Even the crudest physics (lumped, 3 cells) makes the LSTM about 15 to 20 times more accurate than LSTM only. With the full 1-D solver the error is already 0.018 °C without any LSTM, so the LSTM adds little there.
+*Figure 2.* Test error for each physics level, with the solver alone (grey) and with the LSTM correction (blue). Log scale.
 
 | Physics level | Physics alone (outer / avg) | Physics + LSTM, outer (mean ± sd over seeds) | Physics + LSTM, avg | Median case (outer / avg) | Inner |
 |---|---|---|---|---|---|
@@ -132,7 +120,7 @@ Inner wall (last column): LSTM only is better there than the crude-physics hybri
 
 ![Training data needed](figures/fig3_training_data_needed.png)
 
-**What this shows:** the error against the number of training cases. LSTM only (red) needs hundreds of cases and is still at about 6 °C. With 3-cell physics (blue), 30 cases (0.76 °C) already beat LSTM only trained on 245 (6.16 °C). The tuned baseline is in section 5.3.
+*Figure 3.* Test error against number of training cases (mean ± sd over 5 seeds). Log scale. Tuned settings are in section 5.3.
 
 Mean over test cases, default settings:
 
@@ -150,7 +138,7 @@ The no-physics baseline was tuned so the comparison is fair ([`results/baseline_
 
 ![Baseline sweep](figures/fig6_baseline_tuning.png)
 
-**What this shows:** panel A is the search for better LSTM-only settings (shorter bar = better; the green bar is the winner). Panel B compares default and tuned settings on the test set. Tuning cuts the typical-case error of LSTM only from 0.73 to 0.39 °C, but its average stays around 5 °C, and the 3-cell hybrid is still ahead.
+*Figure 6.* A: validation error of the LSTM-only settings tried (best in green). B: default vs. tuned settings on the test set, outer wall, mean and median case. Log scale in B.
 
 Validation error fell from 0.69 (default) to 0.40 (best setting). Test results with that setting, against the defaults:
 
@@ -170,7 +158,7 @@ Tuning helps both models, mostly by lowering the typical-case error (LSTM only: 
 
 ![Extrapolation](figures/fig4_extrapolation.png)
 
-**What this shows:** models trained only on inputs below 400 °C were tested on hotter inputs. LSTM only (9.4 °C) breaks down. The 3-cell hybrid is better (1.7 °C) and the full 1-D hybrid is essentially unaffected (0.002 °C), because the physics already handles the hotter range.
+*Figure 4.* Models trained on inputs below 400 °C, tested on inputs at or above 400 °C. Log scale.
 
 | | Physics alone (outer / avg) | Physics + LSTM (outer / avg) |
 |---|---|---|
@@ -182,7 +170,7 @@ Tuning helps both models, mostly by lowering the typical-case error (LSTM only: 
 
 ![Noisy inputs](figures/fig7_noisy_inputs.png)
 
-**What this shows:** panel A is the kind of jagged input (orange) that four test cases have, next to a normal smooth input (blue). Panel B shows LSTM only is off by 88 °C on those four, against 1.2 °C on the other 66; the physics hybrids stay accurate.
+*Figure 7.* A: input temperature of a jagged-input test case and of a normal one. B: outer-wall test error on the four jagged-input cases and on the other 66. Log scale.
 
 Four test cases ("Type 9" files) have jagged input temperature histories. LSTM only reaches ≈88 °C outer-wall error on them, against 1.19 °C on the other 66 cases; this alone explains why its mean (6.2 °C) is far above its median (0.7 °C). The 3-cell hybrid gives 2.95 °C there and the full 1-D hybrid 0.007 °C: the solver smooths the input. We have not checked whether the noise amplitude lies outside the training distribution. [`cases/img/case_45.png`](cases/img/case_45.png) shows one.
 
@@ -190,7 +178,7 @@ Four test cases ("Type 9" files) have jagged input temperature histories. LSTM o
 
 ![Normalization](figures/fig5_normalization.png)
 
-**What this shows:** eight ways of scaling the LSTM-only network's inputs and outputs. None of them rescues it: errors stay between 3 and 16 °C, while any model with physics underneath is at 0.3 °C or better (green note). The top six choices cannot be told apart given the run-to-run spread.
+*Figure 5.* LSTM-only test error (outer wall) for eight input/output scalings, ordered by validation error.
 
 | Rank (by val.) | Prediction target | Val. J | Test inner | Test outer (± sd) | Test avg (± sd) |
 |---|---|---|---|---|---|
