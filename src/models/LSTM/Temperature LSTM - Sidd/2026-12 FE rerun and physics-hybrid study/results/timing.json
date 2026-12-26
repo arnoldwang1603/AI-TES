@@ -1,0 +1,16 @@
+{
+ "solver_lumped_batch70_s_per_case": 0.000130047116960798,
+ "solver_lumped_single_s_per_case": 0.005260276794433594,
+ "solver_rough_batch70_s_per_case": 0.00017194407326834543,
+ "solver_rough_single_s_per_case": 0.007557439804077149,
+ "solver_nosteel_batch70_s_per_case": 0.0025770391736711774,
+ "solver_nosteel_single_s_per_case": 0.14871644973754883,
+ "solver_full_batch70_s_per_case": 0.0031898532594953266,
+ "solver_full_single_s_per_case": 0.18438053131103516,
+ "lstm_none_batch70_s_per_case": 0.001573988369532994,
+ "lstm_none_single_s_per_case": 0.00261073112487793,
+ "lstm_rough_batch70_s_per_case": 0.0015080622264317103,
+ "lstm_rough_single_s_per_case": 0.001655721664428711,
+ "lstm_full_batch70_s_per_case": 0.001458460944039481,
+ "lstm_full_single_s_per_case": 0.0026910781860351564
+}

@@ -1,13 +1,12 @@
-import json, glob, os, numpy as np
-rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'norm_runs', '*.json')))]
+"""Normalization comparison table.  usage: python summarize_norm.py RUN_DIR OUT_CSV
+Variants are ranked by VALIDATION J = 0.2 inner + 0.4 outer + 0.4 average; test error is reported for all variants but not used to rank."""
+import sys, glob, json, numpy as np, pandas as pd
 by = {}
-for r in rows: by.setdefault(r['variant'], []).append(r)
-out = []
+for f in sorted(glob.glob(sys.argv[1] + '/*.json')): r = json.load(open(f)); by.setdefault(r['variant'], []).append(r)
+rows = []
 for k, v in by.items():
-    a = np.array([r['val'] for r in v]); j = np.array([r['val_J'] for r in v])
-    out.append((j.mean(), k, len(v), a.mean(0), a.std(0, ddof=1) if len(v) > 1 else a.std(0) * 0, j.std(ddof=1) if len(v) > 1 else 0, np.mean([r['best_epoch'] for r in v])))
-out.sort(key=lambda x: x[0])
-print('validation MAE in deg C (mean +- sd over seeds), sorted by J = 0.2 inner + 0.4 outer + 0.4 average')
-print(f'{"variant":16s} {"n":>2s}  {"inner":>13s} {"outer":>13s} {"average":>13s}  {"J":>13s}  best_ep')
-for J_, k, n, m, s, sj, be in out:
-    print(f'{k:16s} {n:2d}  ' + ' '.join(f'{m[i]:6.3f}+-{s[i]:5.3f}' for i in range(3)) + f'  {J_:6.3f}+-{sj:5.3f}  {be:5.0f}')
+    va = np.array([r['val'] for r in v]); te = np.array([r['test'] for r in v]) if 'test' in v[0] else np.full((len(v), 3), np.nan); J = np.array([r['val_J'] for r in v])
+    d = dict(variant=k, seeds=len(v), val_J=J.mean(), val_J_sd=J.std(ddof=1) if len(v) > 1 else 0, best_epoch=np.mean([r['best_epoch'] for r in v]))
+    for j, c in enumerate(('inner', 'outer', 'avg')): d[f'val_{c}'] = va[:, j].mean(); d[f'test_{c}'] = te[:, j].mean(); d[f'test_{c}_sd'] = te[:, j].std(ddof=1) if len(v) > 1 else 0
+    rows.append(d)
+T = pd.DataFrame(rows).sort_values('val_J'); T.to_csv(sys.argv[2], index=False, float_format='%.5g'); pd.set_option('display.width', 220); print(T.round(3).to_string(index=False))

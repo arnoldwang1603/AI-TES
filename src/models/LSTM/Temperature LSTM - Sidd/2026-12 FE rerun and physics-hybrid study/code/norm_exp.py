@@ -26,7 +26,7 @@ import numpy as np, torch, torch.nn as nn
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fv
 
-OUT = os.path.join(HERE, 'norm_runs'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(HERE, os.environ.get('NORM_OUT', 'norm_runs')); os.makedirs(OUT, exist_ok=True)
 W = np.array([1., 4., 3.])                    # loss weights inner : outer : average (same as the main model)
 J = lambda e: float(0.2 * e[0] + 0.4 * e[1] + 0.4 * e[2])
 
@@ -39,6 +39,7 @@ def parse(variant):
 
 def physics_ref(d, v, h):
     par = fv.NOMINAL.copy()
+    if v == 'steel' and 'R_full' in d: return d['R_full']
     if v == 'steel':
         import steel1d
         o = [steel1d.simulate(d['tin'][i], d['y'][i, 0, 1]) for i in range(len(d['tin']))]
@@ -94,7 +95,11 @@ def main():
     variant, seed = sys.argv[1], int(sys.argv[2]); EP = int(os.environ.get('EP', 180)); hid = int(os.environ.get('HID', 64))
     v, cel, h = parse(variant); cel = cel or os.environ.get('LOSS', 'norm') == 'celsius'
     torch.manual_seed(seed); np.random.seed(seed); torch.set_num_threads(1)
-    tr, va, te = fv.splits(); use_ref = v in ('phys_orig', 'steel') or v.startswith('film_h')
+    if os.environ.get('NORM_CACHE'):                                       # corrected (thopt,full) data: use the study cache
+        z = lambda k: dict(np.load(os.path.join(HERE, os.environ['NORM_CACHE'], k + '.npz')))
+        tr, va, te = z('train'), z('val'), z('test')
+    else: tr, va, te = fv.splits()
+    use_ref = v in ('phys_orig', 'steel') or v.startswith('film_h')
     def pack(d, st=None):
         R, S, st = ref_scale(d, v, h, st); X = torch.tensor(features(d, R, use_ref))
         T = torch.tensor(d['y'][:, 1:], dtype=torch.float32)

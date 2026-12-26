@@ -127,8 +127,8 @@ def run(group, phys, N, seed):
         return X, torch.tensor(R, dtype=torch.float32), torch.tensor(T, dtype=torch.float32)
     Xtr, Rtr, Ttr = pack(tr, True); Xva, Rva, Tva = pack(va); Xte, Rte, Tte = pack(te)
     S = torch.tensor(mu_sd['s'], dtype=torch.float32); Wt = torch.tensor(W, dtype=torch.float32).view(1, 1, 3) / 2.667
-    steps = 2880; per = int(np.ceil(len(Xtr) / 16)); EP = max(1, int(np.ceil(steps / per))); every = max(1, EP // 90)    # same number of updates at every N
-    m = Net(Xtr.shape[-1], 64); opt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=1e-4)
+    steps = int(os.environ.get('STEPS', 2880)); per = int(np.ceil(len(Xtr) / 16)); EP = max(1, int(np.ceil(steps / per))); every = max(1, EP // 90)    # same number of updates at every N
+    m = Net(Xtr.shape[-1], int(os.environ.get('HID', 64))); opt = torch.optim.AdamW(m.parameters(), lr=float(os.environ.get('LR', 3e-3)), weight_decay=1e-4)
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, EP, eta_min=1.5e-4)
     @torch.no_grad()
     def ev(X, R, T):
@@ -146,9 +146,12 @@ def run(group, phys, N, seed):
     last = ev(Xte, Rte, Tte)                                  # final-epoch model: no validation cases used to choose it
     m.load_state_dict(bs); ev_va = ev(Xva, Rva, Tva).mean(0); et = ev(Xte, Rte, Tte)
     phys_te = (Rte - Tte).abs().mean(1)
-    row = dict(group=group, phys=phys, N=len(Xtr), seed=seed, val=[float(x) for x in ev_va], test=[float(x) for x in et.mean(0)],
+    if os.environ.get('USE_SAVEPRED'):                         # per-case predictions of the selected model (for plotting)
+        with torch.no_grad(): pred = torch.cat([Rte[i:i+32] + S * m(Xte[i:i+32]) for i in range(0, len(Xte), 32)]).numpy()
+        np.savez_compressed(os.path.join(OUT, f'{group}_{phys}_{N}_s{seed}' + os.environ.get('TAG', '') + '_pred.npz'), pred=pred.astype(np.float32), truth=Tte.numpy().astype(np.float32), phys=Rte.numpy().astype(np.float32), tin=te['tin'].astype(np.float32), names=te.get('names', np.array([])))
+    row = dict(hid=int(os.environ.get('HID', 64)), lr=float(os.environ.get('LR', 3e-3)), steps=steps, group=group, phys=phys, N=len(Xtr), seed=seed, val=[float(x) for x in ev_va], test=[float(x) for x in et.mean(0)],
                test_median=[float(x) for x in et.median(0).values], test_last=[float(x) for x in last.mean(0)], phys_test=[float(x) for x in phys_te.mean(0)], n_test=len(Xte), best_ep=be, ep=EP, minutes=(time.time() - t0) / 60)
-    name = f'{group}_{phys}_{N}_s{seed}'
+    name = f'{group}_{phys}_{N}_s{seed}' + os.environ.get('TAG', '')
     json.dump(row, open(os.path.join(OUT, name + '.json'), 'w')); torch.save(dict(state=bs, S=mu_sd['s']), os.path.join(OUT, name + '.pt'))
     print('FINAL', json.dumps(row), flush=True)
 
