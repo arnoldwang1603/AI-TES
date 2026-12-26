@@ -1,0 +1,380 @@
+name,split,source
+train_000,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 1.csv
+train_001,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 10.csv
+train_002,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 11.csv
+train_003,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 12.csv
+train_004,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 14.csv
+train_005,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 15.csv
+train_006,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 16.csv
+train_007,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 18.csv
+train_008,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 19.csv
+train_009,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 20.csv
+train_010,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 4.csv
+train_011,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 5.csv
+train_012,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 7.csv
+train_013,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 8.csv
+train_014,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 9.csv
+train_015,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 1.csv
+train_016,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 10.csv
+train_017,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 11.csv
+train_018,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 12.csv
+train_019,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 13.csv
+train_020,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 14.csv
+train_021,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 15.csv
+train_022,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 16.csv
+train_023,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 17.csv
+train_024,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 18 (1 second step).csv
+train_025,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 19 (1 second step).csv
+train_026,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 2.csv
+train_027,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 3.csv
+train_028,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 4.csv
+train_029,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 5.csv
+train_030,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 7.csv
+train_031,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 8.csv
+train_032,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 9.csv
+train_033,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 1.csv
+train_034,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 10.csv
+train_035,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 11.csv
+train_036,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 12.csv
+train_037,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 14.csv
+train_038,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 15.csv
+train_039,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 16 .csv
+train_040,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 18.csv
+train_041,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 19.csv
+train_042,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 20.csv
+train_043,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 21.csv
+train_044,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 23.csv
+train_045,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 24.csv
+train_046,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 25.csv
+train_047,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 4.csv
+train_048,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 5.csv
+train_049,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 7.csv
+train_050,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 8.csv
+train_051,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 9.csv
+train_052,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 1.csv
+train_053,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 10.csv
+train_054,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 11.csv
+train_055,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 12.csv
+train_056,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 14.csv
+train_057,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 15.csv
+train_058,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 16.csv
+train_059,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 18.csv
+train_060,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 19.csv
+train_061,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 20.csv
+train_062,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 21.csv
+train_063,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 4.csv
+train_064,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 5.csv
+train_065,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 7.csv
+train_066,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 8.csv
+train_067,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 9.csv
+train_068,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 1 (Tejas).csv
+train_069,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 1.csv
+train_070,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 2 (Tejas).csv
+train_071,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 2.csv
+train_072,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 3 (Tejas).csv
+train_073,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 3.csv
+train_074,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 4.csv
+train_075,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 5 (Tejas).csv
+train_076,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 5.csv
+train_077,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 1.csv
+train_078,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 10.csv
+train_079,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 11.csv
+train_080,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 12.csv
+train_081,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 14.csv
+train_082,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 15.csv
+train_083,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 16.csv
+train_084,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 18.csv
+train_085,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 19.csv
+train_086,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 20.csv
+train_087,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 4.csv
+train_088,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 5.csv
+train_089,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 7.csv
+train_090,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 8.csv
+train_091,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 9.csv
+train_092,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 10.csv
+train_093,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 11.csv
+train_094,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 13.csv
+train_095,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 7.csv
+train_096,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 8.csv
+train_097,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 9.csv
+train_098,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new_1.csv
+train_099,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new_2.csv
+train_100,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new_3.csv
+train_101,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new_4.csv
+train_102,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new_5.csv
+train_103,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 1.csv
+train_104,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 10.csv
+train_105,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 11.csv
+train_106,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 12.csv
+train_107,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 14.csv
+train_108,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 15.csv
+train_109,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 16.csv
+train_110,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 18.csv
+train_111,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 19.csv
+train_112,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 20.csv
+train_113,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 4.csv
+train_114,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 5.csv
+train_115,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 7.csv
+train_116,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 8.csv
+train_117,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 9.csv
+train_118,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case New 13 (Tejas).csv
+train_119,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case New 14 (Tejas).csv
+train_120,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case New 15 (Tejas).csv
+train_121,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case New 17 (Tejas).csv
+train_122,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 1.csv
+train_123,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 10.csv
+train_124,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 11.csv
+train_125,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 12.csv
+train_126,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 2.csv
+train_127,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 3.csv
+train_128,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 4.csv
+train_129,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 5.csv
+train_130,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 7.csv
+train_131,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 8.csv
+train_132,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 9.csv
+train_133,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Casw 13.csv
+train_134,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 1.csv
+train_135,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 10.csv
+train_136,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 11.csv
+train_137,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 12.csv
+train_138,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 14.csv
+train_139,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 15.csv
+train_140,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 16.csv
+train_141,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 18.csv
+train_142,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 19.csv
+train_143,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 20.csv
+train_144,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 21.csv
+train_145,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 23.csv
+train_146,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 24.csv
+train_147,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 25.csv
+train_148,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 4.csv
+train_149,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 5.csv
+train_150,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 7.csv
+train_151,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 8.csv
+train_152,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 9.csv
+train_153,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 1.csv
+train_154,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 10.csv
+train_155,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 11.csv
+train_156,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 12.csv
+train_157,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 14.csv
+train_158,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 15.csv
+train_159,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 16.csv
+train_160,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 18.csv
+train_161,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 19.csv
+train_162,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 20.csv
+train_163,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 4.csv
+train_164,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 5.csv
+train_165,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 7.csv
+train_166,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 8.csv
+train_167,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 9.csv
+train_168,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case new 1.csv
+train_169,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case new 2.csv
+train_170,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case new 3.csv
+train_171,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case new 4.csv
+train_172,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case new 5.csv
+train_173,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case 6 New- Erick.csv
+train_174,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 10- Erick.csv
+train_175,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 11- Erick.csv
+train_176,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 12- Erick.csv
+train_177,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 14- Erick.csv
+train_178,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 15- Erick.csv
+train_179,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 8- Erick.csv
+train_180,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case new 9- Erick.csv
+train_181,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 1.csv
+train_182,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 10.csv
+train_183,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 11.csv
+train_184,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 12.csv
+train_185,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 14.csv
+train_186,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 15.csv
+train_187,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 16.csv
+train_188,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 18.csv
+train_189,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 19.csv
+train_190,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 20.csv
+train_191,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 4.csv
+train_192,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 5.csv
+train_193,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 7.csv
+train_194,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 8.csv
+train_195,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 9.csv
+train_196,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 1.csv
+train_197,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 10.csv
+train_198,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 11.csv
+train_199,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 12.csv
+train_200,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 13.csv
+train_201,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 14.csv
+train_202,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 15.csv
+train_203,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 2.csv
+train_204,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 3.csv
+train_205,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 4.csv
+train_206,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 5.csv
+train_207,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 7.csv
+train_208,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 8.csv
+train_209,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 9.csv
+train_210,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/ Discharge 14- Erick WKCp.csv
+train_211,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 1.csv
+train_212,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 10- Erick wCpK.csv
+train_213,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 11- Erick wCpK.csv
+train_214,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 15- Erick WKCp.csv
+train_215,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 16 - Darien.csv
+train_216,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 17 - Darien.csv
+train_217,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 18 - Darien.csv
+train_218,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 20 - Darien.csv
+train_219,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 22 - Darien.csv
+train_220,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 23 - Aaron.csv
+train_221,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 3.csv
+train_222,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 6.csv
+train_223,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 7.csv
+train_224,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 8.csv
+train_225,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 9- Erick wCpK.csv
+train_226,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 10 (Tejas).csv
+train_227,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 11 (Tejas).csv
+train_228,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 12 (Tejas).csv
+train_229,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 13 (Tejas).csv
+train_230,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 14 (Tejas).csv
+train_231,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 15 (Tejas).csv
+train_232,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 17 (Tejas).csv
+train_233,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 2 (Tejas).csv
+train_234,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 21 (Tejas).csv
+train_235,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 22 (Tejas).csv
+train_236,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 23 (Tejas).csv
+train_237,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 24 (Tejas).csv
+train_238,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 3 (Tejas).csv
+train_239,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 4 (Tejas).csv
+train_240,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 5 (Tejas).csv
+train_241,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 6 (Tejas).csv
+train_242,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 7 (Tejas).csv
+train_243,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 8 (Tejas).csv
+train_244,train,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 9 (Tejas).csv
+val_000,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 13.csv
+val_001,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 17.csv
+val_002,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 2.csv
+val_003,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 3.csv
+val_004,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case 6.csv
+val_005,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 1 (linear charging)/Case new 6.csv
+val_006,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 13.csv
+val_007,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 17.csv
+val_008,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 2.csv
+val_009,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 22.csv
+val_010,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 3.csv
+val_011,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 10 (Discharging + Constant)/Case 6.csv
+val_012,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 13.csv
+val_013,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 17.csv
+val_014,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 2.csv
+val_015,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 22.csv
+val_016,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 3.csv
+val_017,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case 6.csv
+val_018,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 2 (Nonlinear Charging)/Case new 4 (Tejas).csv
+val_019,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 13.csv
+val_020,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 17.csv
+val_021,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 2.csv
+val_022,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 3.csv
+val_023,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case 6.csv
+val_024,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 3 (Charging with noise)/Case new 6.csv
+val_025,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 17.csv
+val_026,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 2.csv
+val_027,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 3.csv
+val_028,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case 6.csv
+val_029,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case New 16 (Tejas).csv
+val_030,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 4 (Linear Charging+Discharging)/Case new 6.csv
+val_031,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 13.csv
+val_032,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 17.csv
+val_033,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 2.csv
+val_034,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 22.csv
+val_035,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 3.csv
+val_036,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 5 (Linear charging + constant)/Case 6.csv
+val_037,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 13.csv
+val_038,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 17.csv
+val_039,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 2.csv
+val_040,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 3.csv
+val_041,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Case 6.csv
+val_042,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 13- Erick.csv
+val_043,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 6 (Non-linear charging+Discharging)/Final Case New 7- Erick.csv
+val_044,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 13.csv
+val_045,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 17.csv
+val_046,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 2.csv
+val_047,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 3.csv
+val_048,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case 6.csv
+val_049,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 7 (Linear charging+discharging with noise)/Case new 6.csv
+val_050,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 12- Erick wCpK.csv
+val_051,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 19 - Darien.csv
+val_052,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 2.csv
+val_053,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 21 - Darien.csv
+val_054,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 24 - Aaron.csv
+val_055,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 25 - Aaron.csv
+val_056,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 4.csv
+val_057,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 8 (linear discharging)/Discharge 5.csv
+val_058,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 1 (Tejas).csv
+val_059,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 16 (Tejas).csv
+val_060,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 18 (Tejas).csv
+val_061,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 19 (Tejas).csv
+val_062,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 20 (Tejas).csv
+val_063,val,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/training_data (temperature input)/Fixed Database 2026-11-24/Case 9 (non-linear discharging)/Case New 25 (Tejas).csv
+test_000,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/(67) Discharge 2- Erick.csv
+test_001,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/(68) Discharge 3- Erick.csv
+test_002,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/(69) Discharge 4- Erick.csv
+test_003,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/(70) Discharge 1- Erick.csv
+test_004,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (1).csv
+test_005,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (10).csv
+test_006,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (11).csv
+test_007,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (12).csv
+test_008,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (13).csv
+test_009,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (14).csv
+test_010,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (15).csv
+test_011,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (16).csv
+test_012,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (17).csv
+test_013,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (18).csv
+test_014,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (19).csv
+test_015,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (2).csv
+test_016,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (20).csv
+test_017,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (21).csv
+test_018,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (22).csv
+test_019,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (23).csv
+test_020,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (24).csv
+test_021,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (25).csv
+test_022,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (26).csv
+test_023,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (27).csv
+test_024,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (28).csv
+test_025,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (29).csv
+test_026,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (3).csv
+test_027,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (30).csv
+test_028,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (31).csv
+test_029,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (32).csv
+test_030,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (33).csv
+test_031,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (34).csv
+test_032,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (35).csv
+test_033,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (36).csv
+test_034,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (37).csv
+test_035,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (38).csv
+test_036,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (39).csv
+test_037,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (4).csv
+test_038,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (40).csv
+test_039,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (41).csv
+test_040,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (42).csv
+test_041,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (43).csv
+test_042,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (44).csv
+test_043,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (45).csv
+test_044,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (5).csv
+test_045,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (57) Type 9- Erick.csv
+test_046,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (6).csv
+test_047,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (66) Discharge 1- Erick.csv
+test_048,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (7).csv
+test_049,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (8).csv
+test_050,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case (9).csv
+test_051,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(46) Type 5- Erick.csv
+test_052,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(47) Type 5- Erick.csv
+test_053,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(48) Type 5- Erick.csv
+test_054,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(49) Type 5- Erick.csv
+test_055,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(50) Type 6- Erick.csv
+test_056,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(51) Type 6- Erick.csv
+test_057,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(52) Type 6- Erick.csv
+test_058,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(53) Type 6- Erick.csv
+test_059,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(54) Type 9- Erick.csv
+test_060,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(55) Type 9- Erick.csv
+test_061,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(56) Type 9- Erick.csv
+test_062,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(58)Type 7 Daniel.csv
+test_063,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(59)Type 7 Daniel.csv
+test_064,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(60)Type 7 Daniel.csv
+test_065,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(61)Type 7 Daniel.csv
+test_066,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(62)Type 8 Daniel.csv
+test_067,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(63)Type 8 Daniel.csv
+test_068,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(64)Type 8 Daniel.csv
+test_069,test,/Users/sidd/Downloads/Trainig & testing data/new data/Temperature input/tests (temperature input)/70_cases/Case(65)Type 8 Daniel.csv
