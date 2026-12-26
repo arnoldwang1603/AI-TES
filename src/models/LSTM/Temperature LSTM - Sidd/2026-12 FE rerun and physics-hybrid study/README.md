@@ -176,11 +176,24 @@ Four test cases ("Type 9" files) have jagged input temperature histories. LSTM o
 
 ### 5.6 Normalization / prediction-target comparison
 
-**What was varied.** In every variant the same network is trained on the same data; only the quantity it predicts changes. The network output `y` is converted to a temperature as `T_hat = R + S·y`, so training uses the target `y = (T − R) / S`, with a reference `R` and a scale `S`. `R` and `S` use only training-set statistics (mean or standard deviation) and are applied unchanged to validation and test data. Figure 5a shows the resulting target for three test cases; the formulas are in the panel titles and in [`code/norm_exp.py`](code/norm_exp.py).
+**What was varied.** In every variant the same network is trained on the same data; only the quantity it predicts changes. The network output `y` is converted to a temperature as `T_hat = R + S·y`, so training uses the target `y = (T − R) / S`, with a reference `R` and a scale `S`. `R` and `S` use only training-set statistics (mean or standard deviation) and are applied unchanged to validation and test data. The variants are defined below; Figure 5a shows the resulting target for three test cases.
+
+| Variant | Reference R | Scale S |
+|---|---|---|
+| Raw temperature | mean of T | std of T |
+| T − T_in | T_in | std of (T − T_in) |
+| T / T_in (kelvin) | T_in | (T_in + 273.15) × std of relative error |
+| T / T_in (°C) | T_in | T_in × std of relative error |
+| T − T_0 | T_0 (initial temperature) | std of (T − T_0) |
+| T − T_0, ÷ swing | T_0 | max abs(T_in − T_0) + 10, per case |
+| T − T_in, ÷ swing | T_in | per-case swing × std |
+| Physics reference | full 1-D solver output | std of (T − R) |
+
+Code: [`code/norm_exp.py`](code/norm_exp.py).
 
 ![Normalization targets](figures/fig5a_normalization_targets.png)
 
-*Figure 5a.* Training target of each variant, outer wall, for three test cases with different input ranges (colours as in the first panel). Axes are independent.
+*Figure 5a.* Training target of each variant, outer wall, for three test cases with different input ranges (legend below the panels; first panel shows the temperatures). Axes are independent.
 
 What the targets look like:
 - Variants that subtract `T_in` (`T − T_in`, both divide-by variants) start at 0 and give targets of one sign. The three cases have the same shape but different amplitudes (about 0.3 to 3 for `T − T_in`).
