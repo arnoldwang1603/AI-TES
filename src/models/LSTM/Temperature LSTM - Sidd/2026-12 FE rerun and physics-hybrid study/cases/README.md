@@ -2,7 +2,9 @@
 
 70 test cases, one figure each. Curves are from seed 1; error columns are the mean over 5 seeds. Errors are mean absolute error over the run, in C. Training: 245 cases, default settings (see the main README).
 
-Each figure: top row = temperature vs time (FE truth in black); bottom row = prediction minus FE.
+**How to read a figure.** Top row: temperature over the 4-hour run at three places in the concrete (black = the FE simulation, i.e. the truth; the closer a coloured line is to black, the better). Bottom row: predictions minus the truth, so a line on zero is perfect. Red = LSTM alone, blue = 3-cell physics + LSTM, green = full 1-D physics + LSTM (it sits on zero), dotted grey = the 3-cell physics with no LSTM.
+
+Table columns are average errors in °C over the whole run (mean of 5 training runs); lower is better. "Full 1-D alone" is the physics solver with no LSTM.
 
 | Case | File | Input range (C) | LSTM only outer / avg | 3-cell + LSTM outer / avg | Full 1-D + LSTM outer / avg | Full 1-D alone outer / avg | Figure |
 |---|---|---|---|---|---|---|---|
