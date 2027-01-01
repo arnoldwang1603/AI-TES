@@ -1,6 +1,6 @@
 """Post-hoc supplement (2026-10-25): the old autoregressive GRU under the current protocol.
 
-The arm is the registered direct arm B2_mask (h128x1, T_inner inlet anchor, loss 1-6-3,
+The arm is the registered direct arm B2_mask (h128x1, T_inner input anchor, loss 1-6-3,
 T_avg mask split, vs3 split, 2000-epoch cap, TF32 0) with exactly one change:
 VARIANTS=abs_sliding, the autoregressive sliding-window model that Round 8 replaced
 with forward_direct. RUN_PREFIX r10ar keeps the names apart from every other run.

@@ -1,6 +1,6 @@
 """Generate F4 redraws43/44 and F1 held-out-family folds.
 
-Near duplicates are connected components of raw inlet trajectory RMS<1C
+Near duplicates are connected components of raw input trajectory RMS<1C
 (row-aligned); every component remains on one side of each split. This
 conservative criterion is disclosed rather than inferred as a new decision.
 The archived v3 folds retain their full-s42 constants protocol. New v4 folds
@@ -124,7 +124,7 @@ def strict_loto(base, groups, family, provenance):
     """V4: three disjoint pools, with no held-out labels used for selection.
 
     Inner validation starts from the existing s42 validation files outside
-    the held-out component. Expand whole inlet components deterministically.
+    the held-out component. Expand whole input components deterministically.
     """
     universe = set(base["train"]) | set(base["val"])
     held = {key for key in universe if key.split("/")[0] == family}
@@ -200,6 +200,7 @@ def main(argv=None):
         frames[key] = frame
     groups = near_groups(keys, frames)
     nontrivial = [group for group in groups if len(group) > 1]
+    # The word "inlet" in the strings written into split files stays: runs record those files' sha256.
     provenance = {"criterion": "raw inlet trajectory row-aligned RMS<1C; connected components",
                   "threshold_degC": 1.0, "base_split_sha256": digest(base_path),
                   "n_nontrivial_groups": len(nontrivial), "groups": nontrivial,

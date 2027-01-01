@@ -49,12 +49,12 @@ def analyze_bundles(bundles, frames, physics, conventions=None, which_set="val",
             floors.append(floor_row)
         match = re.search(r"\((\d+)\)", key)
         case_id = int(match.group(1)) if match else None
-        inlet = frame["Input Temperature (C)"].to_numpy(float)
+        t_input = frame["Input Temperature (C)"].to_numpy(float)
         if case_id is not None and which_set == "test":
             stratum = "both_phase21" if case_id in SWITCHED else "other49"
         else:
-            peak = int(np.argmax(inlet))
-            stratum = "both_phase" if 0 < peak < len(inlet) - 1 and inlet[-1] < inlet[peak] else "other"
+            peak = int(np.argmax(t_input))
+            stratum = "both_phase" if 0 < peak < len(t_input) - 1 and t_input[-1] < t_input[peak] else "other"
         clipped = np.clip(truth[:, 2], np.minimum(truth[:, 0], truth[:, 1]), np.maximum(truth[:, 0], truth[:, 1]))
         if key not in masked_keys:
             oracle.append({"set": which_set, "file": key, "case_id": case_id, "stratum": stratum,

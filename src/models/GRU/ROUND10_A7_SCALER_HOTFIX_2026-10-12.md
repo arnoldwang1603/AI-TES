@@ -10,7 +10,7 @@ The correction does not add metadata to a fitted scaler, refit or save new const
 
 ## Downstream P4 correction
 
-The follow-up audit reproduced a silent false pass: the startup gate used Pandas `max()`, which skips NaN. A synthetic sweep containing an invalid observation and otherwise small offsets passed; a missing temperature/channel observation also passed. Such evidence cannot establish the registered requirement that every channel stays within 0.5 degrees C across the complete constant-inlet scan.
+The follow-up audit reproduced a silent false pass: the startup gate used Pandas `max()`, which skips NaN. A synthetic sweep containing an invalid observation and otherwise small offsets passed; a missing temperature/channel observation also passed. Such evidence cannot establish the registered requirement that every channel stays within 0.5 degrees C across the complete constant-input scan.
 
 The gate now validates each seed's unchanged `50:600:10` grid (56 temperatures, three channels), unique rows, matching seed and finite nonnegative absolute offsets before taking the maximum. This validation applies to freshly generated and cached scans. Invalid or incomplete scans cannot pass; the decision records per-seed reasons and a null maximum instead of presenting a partial maximum as a complete measurement. The original 0.5-degree bound, first-five-step reduction, whole-run condition and legitimate masked validation T_avg values are unchanged. The pipeline still supplies the registered S20 run panel.
 

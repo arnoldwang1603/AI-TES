@@ -1,17 +1,17 @@
 """Round 12 (2026-11-30): one reference rule per variant, and the loss on the normalized difference.
 
 Requests from Arnold, group meeting 2026-11-24 (see README.md):
-  1. Variant A uses the inlet temperature as the reference for all three outputs, variant B the
+  1. Variant A uses the input temperature as the reference for all three outputs, variant B the
      1-D physics model for all three. Rerun both on the latest data and report how much worse A is.
   2. Compute the loss on the normalized difference instead of after adding the reference back.
 
 Arms (registered Round 10 envs, h128; data = AI-TES/data_2026-11-30, split newdata_1130_s42):
-  A_direct      B2_mask: T_inner on the inlet anchor, T_outer/T_avg absolute (today's variant A)   S20
-  B_C12         C12: 1-D reference for all three (T_inner's 1-D reference is the inlet)           S20
-  A_inlet       C12 code path with the inlet as the reference curve (round10_resources/physics/
-                inlet_nd1130, build_inlet_cache.py); run prefix r12in                            S20
+  A_direct      B2_mask: T_inner on the input anchor, T_outer/T_avg absolute (today's variant A)   S20
+  B_C12         C12: 1-D reference for all three (T_inner's 1-D reference is the input)           S20
+  A_input       C12 code path with the input as the reference curve (round10_resources/physics/
+                input_nd1130, build_input_cache.py); run prefix r12in (input reference)         S20
   B_C12_lsr     B_C12 with LOSS_SPACE=residual (loss on the standardized residuals)                S10
-  A_inlet_lsr   A_inlet with LOSS_SPACE=residual                                                   S10
+  A_input_lsr   A_input with LOSS_SPACE=residual                                                   S10
 Changes vs the registered env, nothing else: DATA_ROOT, SPLIT_NAME, TAVG_MASK="", TINNER_MASK="",
 PHYSICS_CACHE_DIR, RUN_PREFIX, LOSS_SPACE. S10 seeds are the first ten of S20, so every run pairs
 by seed. Sealed (validation only, 20 validation plots per run); score the test set afterwards with
@@ -40,16 +40,16 @@ import round10_pipeline as p  # noqa: E402
 import make_split as nd  # noqa: E402  (newdata_rerun: manifest helpers)
 import build_physics_cache as bpc  # noqa: E402  (newdata_rerun: nominal_nd1115; Input is the same in 11-30)
 import make_split_r12 as r12split  # noqa: E402
-import build_inlet_cache as bic  # noqa: E402
+import build_input_cache as bic  # noqa: E402
 
-NOMINAL, INLET = bpc.OUT, bic.OUT
+NOMINAL, INPUT_REF = bpc.OUT, bic.OUT
 # name: (registered env, reference cache, run prefix, loss space, seed set)
 ARMS = {
     "A_direct": ("B2_mask", NOMINAL, "r12", "scaled", "S20"),
     "B_C12": ("C12", NOMINAL, "r12", "scaled", "S20"),
-    "A_inlet": ("C12", INLET, "r12in", "scaled", "S20"),
+    "A_input": ("C12", INPUT_REF, "r12in", "scaled", "S20"),
     "B_C12_lsr": ("C12", NOMINAL, "r12", "residual", "S10"),
-    "A_inlet_lsr": ("C12", INLET, "r12in", "residual", "S10"),
+    "A_input_lsr": ("C12", INPUT_REF, "r12in", "residual", "S10"),
 }
 
 
@@ -121,7 +121,7 @@ def main(argv=None):
     arms = build_arms(names, data_root, args.smoke)
     s10 = list(map(int, p.protocol()["seeds"]["S10"]))
     print("data %s: train %d, val %d, drop %d, T_inner mask %d; caches %s, %s"
-          % (data_root, spec["n_train"], spec["n_val"], spec["n_drop"], len(spec["tinner_mask"]), NOMINAL, INLET),
+          % (data_root, spec["n_train"], spec["n_val"], spec["n_drop"], len(spec["tinner_mask"]), NOMINAL, INPUT_REF),
           flush=True)
     jobs = []
     for first in (True, False):                     # S10 seeds of every arm first, then the rest of S20
@@ -133,7 +133,13 @@ def main(argv=None):
                                                                        "variants", p.VARIANT, "done.flag"))]
         print("%s  %s\n  differs from %s in %s\n  done %d/%d"
               % (a["arm"], a["run_name"], base["arm"], diff, len(done), len(a["seeds"])), flush=True)
-    print("planned %d runs, %d workers x %d threads" % (len(jobs), args.workers, args.threads), flush=True)
+    # Runs that are already done are skipped before launch_arm: the 30 input-reference runs of 2026-11-30
+    # recorded the cache under its old name (inlet_nd1130), which launch_arm's resume check would refuse.
+    finished = [(a, s) for a, s in jobs if os.path.isfile(os.path.join(HERE, "runs", "%s_seed%d" % (a["run_name"], s),
+                                                                    "variants", p.VARIANT, "done.flag"))]
+    jobs = [j for j in jobs if j not in finished]
+    print("planned %d runs (%d already done, skipped), %d workers x %d threads"
+          % (len(jobs), len(finished), args.workers, args.threads), flush=True)
     if args.dry_run:
         return
     failed = []

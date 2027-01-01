@@ -170,7 +170,7 @@ def main():
     report("(a) TF32=1: old/new validation steps before the tail agree", worst_on <= TOL_STEPS)
     report("(a) last step T_inner == ka*Input_T(N)+kb+kc*z (<= %g C)" % TOL_LAST,
            dlast1 <= TOL_LAST, "|delta| %.2e C" % dlast1)
-    report("(a) validation last-step change equals ka times the true-last inlet difference",
+    report("(a) validation last-step change equals ka times the true-last input difference",
            delta_error <= 2e-4, "|delta - expected| %.2e C" % delta_error)
 
     # TF32=0: report only (the archived numbers were made with cuDNN TF32 on)

@@ -53,7 +53,7 @@ Round_4/5_Results folders of the wiki; r5-pos-h128x5 pairs on its 10 seeds):
     r8-w161-fip-cgate-ah   8       the two survivors combined: 0.707, within noise
     r8-w161-fiz-cgate-ah   8       its input-column null (round 8 paired fip-cgate-ah
                                    against it: -0.031 [-0.069, +0.006])
-    r8-w161-To-em1200      8       T_outer anchored on the smoothed inlet: 0.935
+    r8-w161-To-em1200      8       T_outer anchored on the smoothed input: 0.935
     r8-w161-To-em1200-cgate-ah  8  the anchor on the winner: 1.147, T_avg wrecked
 
 Decision rule, fixed BEFORE the run (the pilot below -- 3 seeds of two S1

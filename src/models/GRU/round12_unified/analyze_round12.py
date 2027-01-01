@@ -4,10 +4,10 @@
   predictions, so scores from two test-set versions can never be mixed);
   seed-paired differences, 95% seed-bootstrap interval (10,000 resamples), bands
   T_inner 0.02, T_outer 0.05, T_avg 0.08 C; verdicts as in the post-hoc studies.
-  Q1  A_inlet - B_C12          how much worse variant A is than variant B (Arnold's question)
-  Q2  A_inlet - A_direct       variant A before and after moving T_outer / T_avg to the inlet reference
+  Q1  A_input - B_C12          how much worse variant A is than variant B (Arnold's question)
+  Q2  A_input - A_direct       variant A before and after moving T_outer / T_avg to the input reference
   Q3  B_C12_lsr - B_C12,       loss on the standardized residuals vs the default loss (S10 seeds)
-      A_inlet_lsr - A_inlet
+      A_input_lsr - A_input
   ref B_C12 - A_direct         the physics-reference gain on this data (Round 11's Q1)
 Descriptive only, never a verdict: cases won, seeds won, epochs, validation numbers.
 
@@ -30,14 +30,14 @@ STEM = "forward_direct_Tin-anchor_l1_w1-6-3_oth-abs_h128x1dp0.0_"
 ARMS = {  # arm: (run-dir pattern, seeds, physics level the test scoring must have used)
     "A_direct": ("r12_" + STEM + "ep2000_nd1130_seed*", 20, "none"),
     "B_C12": ("r12_" + STEM + "phir_ep2000_nd1130_seed*", 20, "nominal"),
-    "A_inlet": ("r12in_" + STEM + "phir_ep2000_nd1130_seed*", 20, "inlet"),
+    "A_input": ("r12in_" + STEM + "phir_ep2000_nd1130_seed*", 20, "input"),
     "B_C12_lsr": ("r12_" + STEM + "lsr_phir_ep2000_nd1130_seed*", 10, "nominal"),
-    "A_inlet_lsr": ("r12in_" + STEM + "lsr_phir_ep2000_nd1130_seed*", 10, "inlet"),
+    "A_input_lsr": ("r12in_" + STEM + "lsr_phir_ep2000_nd1130_seed*", 10, "input"),
 }
-PAIRS = [("A_inlet", "B_C12", "Q1 variant A (inlet reference) vs variant B (1-D reference)"),
-         ("A_inlet", "A_direct", "Q2 variant A: inlet reference vs absolute T_outer / T_avg"),
+PAIRS = [("A_input", "B_C12", "Q1 variant A (input reference) vs variant B (1-D reference)"),
+         ("A_input", "A_direct", "Q2 variant A: input reference vs absolute T_outer / T_avg"),
          ("B_C12_lsr", "B_C12", "Q3 loss on the standardized residuals, variant B"),
-         ("A_inlet_lsr", "A_inlet", "Q3 loss on the standardized residuals, variant A"),
+         ("A_input_lsr", "A_input", "Q3 loss on the standardized residuals, variant A"),
          ("B_C12", "A_direct", "reference: 1-D reference vs today's variant A")]
 
 
@@ -60,19 +60,19 @@ def test_digest(paths):
     return h.hexdigest()
 
 
-def check_scored_on(run_dir, inlets):
-    """The run's saved test actuals must be the given test files (inlet column, same order)."""
+def check_scored_on(run_dir, t_inputs):
+    """The run's saved test actuals must be the given test files (input column, same order)."""
     z = np.load(os.path.join(run_dir, "variants", "forward_direct", "predictions_test_posthoc.npz"), allow_pickle=True)
     acts = list(z["inv_actuals"])
-    if len(acts) != len(inlets):
-        raise SystemExit("%s: %d scored cases, %d test files" % (run_dir, len(acts), len(inlets)))
-    for a, inlet in zip(acts, inlets):
+    if len(acts) != len(t_inputs):
+        raise SystemExit("%s: %d scored cases, %d test files" % (run_dir, len(acts), len(t_inputs)))
+    for a, t_input in zip(acts, t_inputs):
         a = np.asarray(a, float)[:, 4]
-        if not np.allclose(a, inlet[-len(a):], atol=1e-4):
+        if not np.allclose(a, t_input[-len(a):], atol=1e-4):
             raise SystemExit("%s was scored on a different test set than --data-root" % run_dir)
 
 
-def load_arm(root, pattern, n_seeds, level, inlets):
+def load_arm(root, pattern, n_seeds, level, t_inputs):
     dirs = sorted(glob.glob(os.path.join(root, pattern)))
     if len(dirs) != n_seeds:
         raise SystemExit("%s: expected %d runs, found %d" % (pattern, n_seeds, len(dirs)))
@@ -80,9 +80,10 @@ def load_arm(root, pattern, n_seeds, level, inlets):
     for d in dirs:
         v = os.path.join(d, "variants", "forward_direct")
         agg = json.load(open(os.path.join(v, "test_posthoc_aggregate.json"), encoding="utf-8"))
-        if agg.get("physics_level") != level:
+        recorded = {"inlet": "input"}.get(agg.get("physics_level"), agg.get("physics_level"))  # old name of the level
+        if recorded != level:
             raise SystemExit("%s scored with physics level %r, expected %r" % (d, agg.get("physics_level"), level))
-        check_scored_on(d, inlets)
+        check_scored_on(d, t_inputs)
         t = pd.read_csv(os.path.join(v, "summary_errors_test_posthoc.csv"))
         t = t[t["Case"] != "AVERAGE"].set_index("Case")[COLS]
         t.columns = CH
@@ -121,12 +122,12 @@ def main(argv=None):
     ap.add_argument("--out", default="round12_results")
     args = ap.parse_args(argv)
     paths = test_files(os.path.abspath(args.data_root))
-    inlets = [pd.read_csv(p)["Input Temperature (C)"].to_numpy(float) for p in paths]
+    t_inputs = [pd.read_csv(p)["Input Temperature (C)"].to_numpy(float) for p in paths]
     os.makedirs(args.out, exist_ok=True)
 
     data, run_rows = {}, []
     for a, (pattern, n, level) in ARMS.items():
-        data[a], rows = load_arm(os.path.abspath(args.runs_root), pattern, n, level, inlets)
+        data[a], rows = load_arm(os.path.abspath(args.runs_root), pattern, n, level, t_inputs)
         run_rows += [dict(r, arm=a) for r in rows]
     cases = data["B_C12"][sorted(data["B_C12"])[0]].index
     if any(not data[a][s].index.equals(cases) for a in data for s in data[a]):

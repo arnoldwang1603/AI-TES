@@ -4,7 +4,7 @@ The Round 10 h128 arms retrained on the 2026-11-15 temperature database (`AI-TES
 
 | Arm | Registered env | Changed |
 |---|---|---|
-| `ND_direct` | `B2_mask` (direct, T_inner inlet anchor, h128) | DATA_ROOT, SPLIT_NAME, TAVG_MASK="", TINNER_MASK=split, PHYSICS_CACHE_DIR, RUN_PREFIX |
+| `ND_direct` | `B2_mask` (direct, T_inner input anchor, h128) | DATA_ROOT, SPLIT_NAME, TAVG_MASK="", TINNER_MASK=split, PHYSICS_CACHE_DIR, RUN_PREFIX |
 | `ND_C12` | `C12` (physics residual + physics input, the frozen recipe) | same six |
 
 Seeds: the Round 10 S20 seeds, so every run has a Round 10 twin with the same arm and seed. Pass 1 trains the S10 seeds of both arms, pass 2 the other ten.

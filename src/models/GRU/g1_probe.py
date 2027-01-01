@@ -1,10 +1,10 @@
-"""G1 constant-shift probe on validation-derived inlet shapes only.
+"""G1 constant-shift probe on validation-derived input shapes only.
 
 Round 9's original scripts used sealed test shapes. Round 10 adapts their
 constant-shift/h0 protocol to 14 deterministic validation shapes, seven starts
 300:600:50; this change of probe population is explicitly disclosed.
 s_hat is a least-squares slope on a 1-D line reference driven by the SAME
-shifted inlet. This diagnostic makes no new recipe-selection decision.
+shifted input. This diagnostic makes no new recipe-selection decision.
 """
 from pathlib import Path
 import numpy as np
@@ -15,7 +15,7 @@ from physics_reference import from_frame
 
 
 def select_shapes(spec):
-    """One per inlet family, plus second shapes for1/4/8/9: 14 total."""
+    """One per input family, plus second shapes for1/4/8/9: 14 total."""
     by_family = {}
     for key in sorted(spec["val"]):
         by_family.setdefault(key.split("/")[0], []).append(key)
@@ -98,7 +98,7 @@ def run_analysis(manifest, out, data_root=None, physics_cache_dir=None, max_shap
             curve = subset.groupby("T0").s_hat.mean()
             axis.plot(curve.index, 100 * curve.values, marker="o", label=arm)
         axis.axhline(3, color="0.6", linestyle=":")
-        axis.set_xlabel("Shifted inlet start (C)")
+        axis.set_xlabel("Shifted input start (C)")
         axis.set_ylabel("Implied inner share (%)")
         axis.legend(fontsize=7)
         return figure

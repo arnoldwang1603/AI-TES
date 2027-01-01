@@ -1,5 +1,5 @@
 """Round 8 -- close the base-data line: combine the two round-7 survivors,
-give T_outer a reference built from the inlet temperature (Arnold), and give
+give T_outer a reference built from the input temperature (Arnold), and give
 the autoregressive branch a fair final comparison.
 
 Where round 7 left us (448 runs, 2026-09-12 log entry):
@@ -25,7 +25,7 @@ The T_outer reference, measured before launch (training set, residual std
 against T_outer's own 115.8 C): raw Input_T(t) 97.2; Input_T lagged 720
 steps 39.8; an exponential moving average of Input_T with time constant tau
 = 480 / 720 / 1000 / 1200 / 1500 steps -> 38.3 / 21.3 / 9.4 / 7.3 / 12.0.
-The outer wall is a first-order low-pass of the inlet (fitted slope 1.001),
+The outer wall is a first-order low-pass of the input (fitted slope 1.001),
 and EMA(1200) removes 94% of its variance; the round-4 initial-value anchor
 removed 50% and lost, the T_inner anchor removes 99% and won. Both
 references run: the literal request (To-ai) and the physical one (To-em1200).
@@ -366,7 +366,7 @@ if bad:
 # The AR window must carry the flag column: build one abs_sliding dataset with
 # CASE_FLAG_INPUT=phase and check the tensor width against INPUT_DIMS, the
 # last column against the numpy phase flag, and the Input_T column against
-# the dataset's own scaled inlet series (so idx 4 really is Input_T).
+# the dataset's own scaled input series (so idx 4 really is Input_T).
 _AR_FLAG_CHECK = r'''
 import sys, numpy as np
 from tes_gru.config import INPUT_DIMS

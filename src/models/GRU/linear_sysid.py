@@ -19,17 +19,17 @@ def kernel_features(frame, order):
     cache_key = (id(frame), int(order), "kernel")
     if cache_key in _FEATURE_CACHE and _FEATURE_CACHE[cache_key][0]() is frame:
         return _FEATURE_CACHE[cache_key][1]
-    inlet = frame["Input Temperature (C)"].to_numpy(float)
-    delta = inlet - inlet[0]
+    t_input = frame["Input Temperature (C)"].to_numpy(float)
+    delta = t_input - t_input[0]
     taus = np.geomspace(10.0, 3000.0, int(order))
     filters = []
     for tau in taus:
         rate = np.exp(-1.0 / tau)
-        filtered = np.zeros(len(inlet))
-        for index in range(1, len(inlet)):
+        filtered = np.zeros(len(t_input))
+        for index in range(1, len(t_input)):
             filtered[index] = rate * filtered[index - 1] + (1.0 - rate) * delta[index]
         filters.append(filtered[1:])
-    result = np.column_stack([np.ones(len(inlet) - 1), delta[1:]] + filters)
+    result = np.column_stack([np.ones(len(t_input) - 1), delta[1:]] + filters)
     _FEATURE_CACHE[cache_key] = (weakref.ref(frame), result)
     return result
 
@@ -38,11 +38,11 @@ def inner_features(frame, order):
     cache_key = (id(frame), int(order), "inner")
     if cache_key in _FEATURE_CACHE and _FEATURE_CACHE[cache_key][0]() is frame:
         return _FEATURE_CACHE[cache_key][1]
-    inlet = frame["Input Temperature (C)"].to_numpy(float)
-    differences = np.diff(inlet, prepend=inlet[0])
-    columns = [np.ones(len(inlet) - 1)]
+    t_input = frame["Input Temperature (C)"].to_numpy(float)
+    differences = np.diff(t_input, prepend=t_input[0])
+    columns = [np.ones(len(t_input) - 1)]
     for lag in range(int(order)):
-        shifted = np.zeros(len(inlet))
+        shifted = np.zeros(len(t_input))
         if lag == 0:
             shifted[:] = differences
         else:
@@ -90,7 +90,7 @@ def fit_model(frames, masked_keys, order, ridge, binned=False):
              "global": _fit_coefficients(frames, masked_keys, order, ridge),
              "bins": {}, "train_files": sorted(frames),
              "tavg_scored_train_files": sorted(set(frames) - set(masked_keys)),
-             "definition": "Ti=inlet(t+1)+FIR(inlet differences); To/Ta=initial+fixed-weight exponential kernels"}
+             "definition": "Ti=input(t+1)+FIR(input differences); To/Ta=initial+fixed-weight exponential kernels"}
     if binned:
         by_bin = {}
         for key, frame in frames.items():
@@ -105,15 +105,15 @@ def fit_model(frames, masked_keys, order, ridge, binned=False):
 def predict(model, frame):
     """Return steps1..N raw temperature predictions ordered Ti, To, Ta."""
     order = int(model["order"])
-    inlet = frame["Input Temperature (C)"].to_numpy(float)
-    label = str(int(np.floor(float(inlet[0]) / float(model.get("bin_width_degC", 100)))))
+    t_input = frame["Input Temperature (C)"].to_numpy(float)
+    label = str(int(np.floor(float(t_input[0]) / float(model.get("bin_width_degC", 100)))))
     coefficients = model.get("bins", {}).get(label, model["global"]) if model.get("binned") else model["global"]
     inner = inner_features(frame, order)
     kernels = kernel_features(frame, order)
     columns = []
     for channel, col in zip(CHANNELS, COLS):
         features = inner if channel == "T_inner" else kernels
-        ref = inlet[1:] if channel == "T_inner" else float(frame[col].iloc[0])
+        ref = t_input[1:] if channel == "T_inner" else float(frame[col].iloc[0])
         columns.append(ref + features @ np.asarray(coefficients[channel], dtype=float))
     return np.column_stack(columns)
 

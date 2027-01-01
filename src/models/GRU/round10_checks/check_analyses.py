@@ -33,11 +33,11 @@ def main():
     check("analysis modules parse asPython3.11", lambda: all(
         ast.parse((HERE / (name + ".py")).read_text(encoding="utf-8"), feature_version=(3, 11)) is not None
         for name in modules))
-    inlet = np.linspace(100, 300, 181)
+    t_input = np.linspace(100, 300, 181)
     time = np.arange(181) * 10.0
-    frame = pd.DataFrame({"Time (s)": time, "Input Temperature (C)": inlet})
+    frame = pd.DataFrame({"Time (s)": time, "Input Temperature (C)": t_input})
     physical = from_frame(frame)
-    original = reference.simulate(inlet, time)
+    original = reference.simulate(t_input, time)
     check("nominal solver exactlymatchesvendoredsource", lambda: np.array_equal(
         physical["T_outer_phys"], original["T_outer"]) and np.array_equal(
         physical["T_avg_line_phys"], original["T_avg_line"]))
@@ -48,7 +48,7 @@ def main():
     altered["T_outer_phys"][estimate["prefix_rows"]:] += 1000
     altered["T_avg_line_phys"][estimate["prefix_rows"]:] -= 1000
     check("G11 never usesobservedtailforfit", lambda: fit_prefix(frame, altered, 10) == estimate)
-    frame["T_inner (C)"] = inlet
+    frame["T_inner (C)"] = t_input
     frame["T_outer (C)"] = physical["T_outer_phys"]
     frame["T_avg (C)"] = physical["T_avg_line_phys"]
     second = frame.copy()

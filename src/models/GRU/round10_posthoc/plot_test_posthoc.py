@@ -71,9 +71,9 @@ LEVEL_RE = re.compile(r"r10th_([sb][0-9]{3})_")
 
 
 def level_of(run_dir, override="auto"):
-    """'nominal', a threshold level name (s080, b050, ...) or 'inlet' (Round 12 variant A:
-    trained with a reference cache whose curves are the inlet temperature, round12_unified/
-    build_inlet_cache.py; recognised from the run's recorded physics_cache_dir)."""
+    """'nominal', a threshold level name (s080, b050, ...) or 'input' (Round 12 variant A:
+    trained with a reference cache whose curves are the input temperature, round12_unified/
+    build_input_cache.py; recognised from the run's recorded physics_cache_dir)."""
     if override != "auto":
         return override
     m = LEVEL_RE.match(os.path.basename(os.path.normpath(run_dir)))
@@ -84,18 +84,18 @@ def level_of(run_dir, override="auto"):
             cache = str(json.load(f).get("physics_cache_dir") or "")
     except (OSError, ValueError):
         cache = ""
-    if os.path.basename(os.path.normpath(cache.replace("\\", "/"))).startswith("inlet"):
-        return "inlet"
+    if os.path.basename(os.path.normpath(cache.replace("\\", "/"))).startswith(("input", "inlet")):    # "inlet_nd1130" = the cache's name before 2026-12-02
+        return "input"
     return "nominal"
 
 
 def physics_for(df, params, level):
     """Test-frame physics reference for `level`, same formulas as build_threshold_caches.py
-    (and build_inlet_cache.py for 'inlet': every reference curve is the file's own inlet)."""
-    if level == "inlet":
-        inlet = df["Input Temperature (C)"].to_numpy(dtype=float)
-        return {"time": df["Time (s)"].to_numpy(dtype=float), "T_inner_phys": inlet.copy(),
-                "T_outer_phys": inlet.copy(), "T_avg_line_phys": inlet.copy(), "T_avg_volume_phys": inlet.copy()}
+    (and build_input_cache.py for 'input': every reference curve is the file's own input)."""
+    if level in ("input", "inlet"):
+        t_input = df["Input Temperature (C)"].to_numpy(dtype=float)
+        return {"time": df["Time (s)"].to_numpy(dtype=float), "T_inner_phys": t_input.copy(),
+                "T_outer_phys": t_input.copy(), "T_avg_line_phys": t_input.copy(), "T_avg_volume_phys": t_input.copy()}
     from physics_reference import from_frame
     nom = from_frame(df, params=params)
     if level == "nominal":

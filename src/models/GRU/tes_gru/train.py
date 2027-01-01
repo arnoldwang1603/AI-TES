@@ -369,30 +369,43 @@ def fit_model_constants(model, variant, train_dfs, scaler):
         tr_masked, _ = get_tavg_mask_sets(getattr(scaler, '_round10_frozen_split', None))
         ti_masked, _ = get_tinner_mask_sets(getattr(scaler, '_round10_frozen_split', None))
         values = {j: [] for j in (RATIO_INDICES if OTHER_CH_MODE == 'ratio_input' else (1, 2))}
+        divisors = []
         columns = ('T_inner (C)', 'T_outer (C)', 'T_avg (C)')
         for df, fid in train_dfs:
             d = df.rename(columns={'T_ave (C)': 'T_avg (C)'})
             inp = d['Input Temperature (C)'].to_numpy(dtype=float) if 'Input Temperature (C)' in d else d['T_inner (C)'].to_numpy(dtype=float)
-            ref = inp[1:] + 273.15 if RATIO_REF == 'kelvin' else np.maximum(inp[1:], 20.0)
+            if RATIO_REF == 'celsius20':
+                ref = np.maximum(inp[1:], 20.0)
+            elif RATIO_REF == 'kelvin_init':
+                ref = np.full(len(inp) - 1, inp[0] + 273.15)
+            else:                                # kelvin, kelvin_step
+                ref = inp[1:] + 273.15
+            divisors.append(ref)
             for j in values:
                 if j == 2 and is_tavg_masked(fid, tr_masked):
                     continue
                 if j == 0 and is_tinner_masked(fid, ti_masked):
                     continue
                 raw = d[columns[j]].to_numpy(dtype=float)
-                values[j].append(raw[1:] / ref if OTHER_CH_MODE == 'ratio_input' else raw[1:] - raw[0])
+                values[j].append((raw[1:] + RATIO_ZERO) / ref if OTHER_CH_MODE == 'ratio_input' else raw[1:] - raw[0])
+        ref_mean = float(np.concatenate(divisors).mean())
+        # The std floor is 0.05 C. Round 10 applied that number to the ratio
+        # itself; in one unit T_inner / Input is 1.000 +- 0.002, so the Round 13
+        # forms convert it to ratio units (0.05 C / mean divisor).
+        floor = 0.05 / ref_mean if OTHER_CH_MODE == 'ratio_input' and RATIO_ZERO else 0.05
         stats = {}
         for j, arrays in values.items():
             if not arrays:
                 raise RuntimeError('no unmasked training samples for head %d' % j)
             a = np.concatenate(arrays)
-            stats[str(j)] = (float(a.mean()), float(max(a.std(), 0.05)))
+            stats[str(j)] = (float(a.mean()), float(max(a.std(), floor)))
         aff = model.raw_affine
         if OTHER_CH_MODE == 'ratio_input':
             k = ThermalDataset.BASE_COLS.index('Input Temperature (C)')
             model.ratio_head = dict(stats=stats, channels=list(RATIO_INDICES), ref=RATIO_REF,
                                     input_affine=(float(scaler.scale_[k]), float(scaler.min_[k])),
-                                    target_affine=aff, sigma_floor=0.05)
+                                    target_affine=aff, sigma_floor=floor,
+                                    zero=RATIO_ZERO, ref_mean=ref_mean)
         else:
             model.initial_head = dict(stats=stats, target_affine=aff)
     if PHYS_MODE in ('residual', 'input_residual'):
@@ -464,7 +477,11 @@ def realised_loss_weights(model):
     """H8: preserve the old weights unless the inverse anchor scale is requested.
     LOSS_SPACE=residual (Round 12): weight_c = k * LOSS_WEIGHTS_c / slope_c, so the
     L1 is LOSS_WEIGHTS on the network's standardized outputs; k = sum(w * slope) /
-    sum(w) keeps the total loss at the default magnitude."""
+    sum(w) keeps the total loss at the default magnitude.
+    LOSS_SPACE=ratio (Round 13): weight_c = k * LOSS_WEIGHTS_c / scale_c, which
+    rollout.batch_loss_weights divides by each step's divisor, so the L1 is
+    LOSS_WEIGHTS on the ratio T / divisor; k = mean divisor * sum(w * scale) /
+    sum(w), again the default magnitude."""
     weights = torch.tensor(LOSS_WEIGHTS, dtype=torch.float32)
     if LOSS_W0_MODE == "inv_kc":
         anchor = getattr(model, "tinner_anchor", None)
@@ -479,6 +496,16 @@ def realised_loss_weights(model):
         print("LOSS_SPACE=residual: slopes %s -> weights %s (ratio 1 : %.2f : %.2f)"
               % (["%.6f" % b for b in slopes], ["%.4f" % float(w) for w in weights],
                  float(weights[1] / weights[0]), float(weights[2] / weights[0])))
+    if LOSS_SPACE == "ratio":
+        head = getattr(model, "ratio_head", None)
+        if head is None or head.get("ref_mean", 0) <= 0:
+            raise RuntimeError("LOSS_SPACE=ratio needs the fitted ratio heads")
+        base = [float(w) for w in LOSS_WEIGHTS]
+        scales = [float(head["target_affine"][j][0]) for j in range(3)]
+        k = float(head["ref_mean"]) * sum(w * s for w, s in zip(base, scales)) / sum(base)
+        weights = torch.tensor([k * w / s for w, s in zip(base, scales)], dtype=torch.float32)
+        print("LOSS_SPACE=ratio: mean divisor %.1f K -> weights %s, divided by each step's divisor"
+              % (float(head["ref_mean"]), ["%.1f" % float(w) for w in weights]))
     return weights
 
 
@@ -685,9 +712,10 @@ def validate_epoch(model, variant, val_loader, weights, raw_affine, use_mask=Non
                                       tf_prob=0.0, inp_last=inp_last,
                                       phys_targets=items[ITEM_PHYS_TARGETS] if PHYS_MODE else None)
             nb = int(inputs.shape[0])
+            bw = batch_loss_weights(model, weights, inputs, inp_last)
             if use_mask or EARLY_STEP_WEIGHT != 1:
                 m = items[ITEM_LOSS_MASK] if use_mask else torch.ones_like(items[ITEM_LOSS_MASK])
-                num, den = masked_loss_terms(preds, targets, weights.to(preds.device), m)
+                num, den = masked_loss_terms(preds, targets, bw.to(preds.device), m)
                 vnum += float(num.item())
                 vden += float(den.item())
                 m3 = m.to(preds.device, preds.dtype).unsqueeze(1)          # (B, 1, 3)
@@ -695,7 +723,7 @@ def validate_epoch(model, variant, val_loader, weights, raw_affine, use_mask=Non
                 vch_num += (ae * m3).sum(dim=(0, 1)).double().cpu()
                 vch_den += m3.expand_as(ae).sum(dim=(0, 1)).double().cpu()
             else:
-                vloss += weighted_loss(preds, targets, weights=weights,
+                vloss += weighted_loss(preds, targets, weights=bw,
                                        raw_affine=raw_affine).item() * nb
                 vch += (preds - targets).abs().mean(dim=(0, 1)).double().cpu()[:3] * nb
             n_val += nb
@@ -811,8 +839,8 @@ def _train_stage(model, variant, params, train_loader, val_loader, ckpt_path,
                                        init_conds, win_obs,
                                        tf_prob=tf_prob_train, inp_last=inp_last,
                                        phys_targets=items[ITEM_PHYS_TARGETS] if PHYS_MODE else None)
-            loss = weighted_loss(preds, targets, weights=weights, raw_affine=raw_affine,
-                                 mask=mask)
+            loss = weighted_loss(preds, targets, weights=batch_loss_weights(model, weights, inputs, inp_last),
+                                 raw_affine=raw_affine, mask=mask)
             loss.backward()
             # ---- Gradient clipping (Pascanu 2013) ----
             if GRADIENT_CLIP_NORM is not None and GRADIENT_CLIP_NORM > 0:

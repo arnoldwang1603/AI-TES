@@ -182,7 +182,7 @@ def load_run_model(run_dir, which="best"):
 
 
 def t0_sweep(run_dir, sweep="50:600:10", which="best", out_dir=None):
-    """G7 synthetic constant-inlet probe, 60 predicted steps; no test reads."""
+    """G7 synthetic constant-input probe, 60 predicted steps; no test reads."""
     import numpy as np
     import pandas as pd
     import torch
@@ -379,7 +379,7 @@ def main():
                     help="where summary_errors[_val].csv + predictions[_val].npz go "
                          "(val default: the run's variant dir; test default: nowhere)")
     ap.add_argument("--out", default=None, help="json with one aggregate dict per run")
-    ap.add_argument("--t0-sweep", default=None, help="synthetic constant-inlet start:stop:step, 60 steps")
+    ap.add_argument("--t0-sweep", default=None, help="synthetic constant-input start:stop:step, 60 steps")
     a = ap.parse_args()
     dirs = sorted(glob.glob(os.path.join(a.path, a.glob))) if a.glob else [a.path]
     results = []

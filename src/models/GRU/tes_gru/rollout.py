@@ -283,21 +283,43 @@ def _anchor_tail(inp_t, inp_last):
     return inp_last.to(inp_t.device, inp_t.dtype).reshape(-1, 1)
 
 
-def reconstruct_ratio(model, out, input_next):
-    """H5 ratio-to-inlet reconstruction in raw Celsius, loss in scaled C."""
-    head = model.ratio_head
+def ratio_divisor(head, input_next, input_first):
+    """(B, T) divisor of the ratio heads at the target steps, in the unit of
+    RATIO_REF. input_next / input_first: scaled Input(t+1) and Input(0)."""
     si, mi = head['input_affine']
-    raw_input = (input_next.to(out.dtype) - mi) / si
-    ref = raw_input + 273.15 if head['ref'] == 'kelvin' else raw_input.clamp_min(20.0)
+    if head['ref'] == 'kelvin_init':
+        return ((input_first - mi) / si + 273.15).expand_as(input_next)
+    raw_input = (input_next - mi) / si
+    return raw_input.clamp_min(20.0) if head['ref'] == 'celsius20' else raw_input + 273.15
+
+
+def reconstruct_ratio(model, out, input_next, input_first):
+    """H5 ratio reconstruction in raw temperature, returned in scaled C:
+    T + zero = (mu + sd * head) * divisor, zero = 273.15 for the Round 13 forms."""
+    head = model.ratio_head
+    ref = ratio_divisor(head, input_next.to(out.dtype), input_first.to(out.dtype))
+    zero = head.get('zero', 0.0)                 # absent in Round 10 sidecars
     channels = []
     for j in range(3):
         if j in head['channels']:
             mu, sd = head['stats'][str(j)]
             s, m = head['target_affine'][j]
-            channels.append((mu + sd * out[..., j]) * ref * s + m)
+            channels.append((mu + sd * out[..., j]) * ref * s + (m - zero * s))
         else:
             channels.append(out[..., j])
     return torch.stack(channels, dim=-1)
+
+
+def batch_loss_weights(model, weights, inputs, inp_last=None):
+    """The L1 weights for one batch. LOSS_SPACE=ratio divides the channel
+    weights (train.realised_loss_weights) by each target step's divisor and
+    returns (B, T, 3); every other mode returns `weights` untouched."""
+    if LOSS_SPACE != 'ratio':
+        return weights
+    current = inputs[:, :, FORWARD_INPUT_INDEX]
+    next_input = torch.cat([current[:, 1:], _anchor_tail(current, inp_last)], dim=1)
+    ref = ratio_divisor(model.ratio_head, next_input, current[:, :1])
+    return weights.to(ref.device, ref.dtype) / ref.unsqueeze(-1)
 
 
 def reconstruct_forward_direct(model, out, inputs, init_conds, inp_last=None, phys_targets=None):
@@ -318,7 +340,7 @@ def reconstruct_forward_direct(model, out, inputs, init_conds, inp_last=None, ph
         tout = ka * ref + kb + kc * out[..., 1]
         out = torch.cat([out[..., :1], tout.unsqueeze(-1), out[..., 2:]], dim=-1)
     if OTHER_CH_MODE == 'ratio_input':
-        return reconstruct_ratio(model, out, next_input)
+        return reconstruct_ratio(model, out, next_input, current[:, :1])
     if OTHER_CH_MODE == 'anchor_initial':
         head = model.initial_head
         channels = [out[..., 0]]

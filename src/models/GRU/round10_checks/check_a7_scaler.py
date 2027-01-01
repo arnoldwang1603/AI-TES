@@ -24,7 +24,7 @@ def main():
         print("PASS " + label)
 
     # Different outer/inner/average ranges make the output order observable:
-    # BASE_COLS is [time, outer, inner, average, inlet], while predictions are
+    # BASE_COLS is [time, outer, inner, average, input], while predictions are
     # [inner, outer, average]. Different file lengths also check equal-file
     # averaging, rather than accidentally pooling all timesteps.
     training = pd.DataFrame([[0, 0, 0, 0, 0], [10, 100, 400, 50, 500]], columns=BASE_COLS)

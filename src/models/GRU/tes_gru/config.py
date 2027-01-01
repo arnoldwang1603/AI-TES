@@ -242,7 +242,7 @@ assert TINNER_MODE in ("arfed", "anchor", "output_only"), \
 #                       EMA tau=1000     9.4   EMA tau=1200    7.3  <- best
 #                       EMA tau=1500    12.0   EMA tau=2000   20.5
 #                   i.e. the outer wall is a first-order low-pass of the
-#                   inlet (fitted slope 1.001), and the reference removes
+#                   input (fitted slope 1.001), and the reference removes
 #                   94% of T_outer's variance -- the T_inner anchor removes
 #                   99%, the round-4 initial-value anchor removed 50%.
 TOUTER_MODE = os.environ.get("TOUTER_MODE", "abs")
@@ -291,7 +291,7 @@ def touter_ema_r():
     return math.exp(-1.0 / TOUTER_TAU) if TOUTER_EMA_FORM == "exact" else 1.0 - 1.0 / TOUTER_TAU
 # The EMA is seeded at T_outer(0), the GIVEN initial condition, not at
 # Input_T(0): identical on the base data (they are equal in every run) and
-# right for data where the tank does not start at the inlet temperature.
+# right for data where the tank does not start at the input temperature.
 # (exclusivity against OTHER_CH_MODE's own T_outer re-parametrisations --
 #  "persistence" and the round-4 "anchor" -- is asserted where OTHER_CH_MODE
 #  is defined, further down)
@@ -434,9 +434,21 @@ _OTHER_OK = ("abs", "persistence", "anchor", "anchor_avg", "anchor_avg_grad",
 assert OTHER_CH_MODE in _OTHER_OK, \
     f"OTHER_CH_MODE must be one of {_OTHER_OK}, got {OTHER_CH_MODE!r}"
 RATIO_CHANNELS = os.environ.get("RATIO_CHANNELS", "R3").strip().upper()
+# RATIO_REF: what a ratio head divides by. The head predicts
+# (T + zero) / divisor at the target step, and the divisor is an input, so it
+# is known at inference.
+#   "kelvin"      T [C] / (Input(t+1) + 273.15)               Round 10 (mixed units)
+#   "celsius20"   T [C] / max(Input(t+1) [C], 20)             Round 10
+#   "kelvin_step" (T + 273.15) / (Input(t+1) + 273.15)        Round 13
+#   "kelvin_init" (T + 273.15) / (Input(0) + 273.15)          Round 13
+# The Round 13 forms use one unit above and below the line (Arnold,
+# 2026-12-03). Kelvin because the training inputs go down to 1 C, where a
+# Celsius ratio reaches several hundred.
 RATIO_REF = os.environ.get("RATIO_REF", "kelvin").strip().lower()
+RATIO_TAGS = {"kelvin": "k", "celsius20": "c", "kelvin_step": "ks", "kelvin_init": "ki"}
 assert RATIO_CHANNELS in ("R1", "R2", "R3"), RATIO_CHANNELS
-assert RATIO_REF in ("kelvin", "celsius20"), RATIO_REF
+assert RATIO_REF in RATIO_TAGS, RATIO_REF
+RATIO_ZERO = 273.15 if RATIO_REF in ("kelvin_step", "kelvin_init") else 0.0
 RATIO_INDICES = {"R1": (1,), "R2": (1, 2), "R3": (0, 1, 2)}[RATIO_CHANNELS]
 PHYS_MODE = os.environ.get("PHYS_MODE", "").strip()
 PHYSICS_CACHE_DIR = os.environ.get("PHYSICS_CACHE_DIR", "").strip()
@@ -460,8 +472,18 @@ if PHYS_MODE:
 #              form on all three channels: the T_inner anchor plus the
 #              PHYS_MODE residual heads (a direct, absolute T_outer / T_avg
 #              has no residual to compute it on).
+#   "ratio"    (Round 13) on the ratio T / divisor of the ratio heads, before
+#              it is multiplied back. |ratio error| = |T error| / divisor, so
+#              this is the default L1 with every step divided by its own
+#              divisor; LOSS_WEIGHTS stay the channel ratio. One common factor
+#              keeps the default magnitude. Needs all three channels as
+#              ratios in one unit (RATIO_CHANNELS=R3, kelvin_step/kelvin_init).
 LOSS_SPACE = os.environ.get("LOSS_SPACE", "scaled").strip() or "scaled"
-assert LOSS_SPACE in ("scaled", "residual"), LOSS_SPACE
+assert LOSS_SPACE in ("scaled", "residual", "ratio"), LOSS_SPACE
+if LOSS_SPACE == "ratio":
+    assert OTHER_CH_MODE == "ratio_input" and RATIO_CHANNELS == "R3" and RATIO_ZERO, \
+        "LOSS_SPACE=ratio needs OTHER_CH_MODE=ratio_input, RATIO_CHANNELS=R3 and RATIO_REF=kelvin_step or kelvin_init"
+    assert not LOSS_W0_MODE, "LOSS_SPACE=ratio keeps LOSS_WEIGHTS as the channel ratio; drop LOSS_W0_MODE"
 if LOSS_SPACE == "residual":
     assert TINNER_MODE == "anchor" and PHYS_MODE in ("residual", "input_residual"), \
         "LOSS_SPACE=residual needs TINNER_MODE=anchor and PHYS_MODE=residual or input_residual"
@@ -1133,6 +1155,8 @@ if LOSS_W0_MODE:
     _parts.append("w0ikc")
 if LOSS_SPACE == "residual":
     _parts.append("lsr")                     # loss on the standardized residuals (Round 12)
+if LOSS_SPACE == "ratio":
+    _parts.append("lrt")                     # loss on the ratio T / divisor (Round 13)
 if ENC_WIDTHS != "256,256":
     _parts.append("enc" + ("-".join(str(v) for v in ENC_WIDTHS_LIST) or "l"))
 if H0_MODE != "linear":
@@ -1145,7 +1169,7 @@ if NO_TIME:
 if EARLY_STEP_WEIGHT != 1:
     _parts.append("esw%g" % EARLY_STEP_WEIGHT)
 if OTHER_CH_MODE == "ratio_input":
-    _parts.append("rt%s%s" % (RATIO_CHANNELS, "k" if RATIO_REF == "kelvin" else "c"))
+    _parts.append("rt%s%s" % (RATIO_CHANNELS, RATIO_TAGS[RATIO_REF]))
 if OTHER_CH_MODE == "anchor_initial":
     _parts.append("init")
 if PHYS_MODE:

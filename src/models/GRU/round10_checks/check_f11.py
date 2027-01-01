@@ -86,7 +86,7 @@ def main():
     parent=HERE/'runs/_round10_check_scratch';parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='f11_arrays_',dir=str(parent)) as temporary:
         root=Path(temporary);resources=root/'S5b';(resources/'c16_curves').mkdir(parents=True)
-        refs=pd.DataFrame([dict(arm=arm,channel=ch,reference='inlet' if ch=='T_inner' else 'none',reference_residual_std_C=1.,reference_residual_mean_C=0.,target_std_C=2.)
+        refs=pd.DataFrame([dict(arm=arm,channel=ch,reference='input' if ch=='T_inner' else 'none',reference_residual_std_C=1.,reference_residual_mean_C=0.,target_std_C=2.)
                            for arm in ('B2_mask','R3') for ch in f11.CHANNELS])
         refs.to_csv(resources/'c16_curves/c16_reference_statistics.csv',index=False)
         patches=[mock.patch('physics_reference.from_frame',side_effect=physics),

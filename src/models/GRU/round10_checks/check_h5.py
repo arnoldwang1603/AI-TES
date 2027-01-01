@@ -40,8 +40,8 @@ for mode,ratio,ref in [('ratio_input','R1','kelvin'),('ratio_input','R2','kelvin
             inp=torch.cat([ds.X[:,:,cfg.FORWARD_INPUT_INDEX][:,1:],ds.inp_last[:,None]],dim=1).double()
             raw[:,:,0]=(raw[:,:,0]-ka*inp-kb)/kc
         if mode=='ratio_input':
-            inlet=d['Input Temperature (C)'].to_numpy(float)[1:]
-            reference=inlet+273.15 if ref=='kelvin' else np.maximum(inlet,20.)
+            t_input=d['Input Temperature (C)'].to_numpy(float)[1:]
+            reference=t_input+273.15 if ref=='kelvin' else np.maximum(t_input,20.)
             for j in cfg.RATIO_INDICES:
                 mu,sd=m.ratio_head['stats'][str(j)]
                 raw[:,:,j]=torch.tensor((target[:,j]/reference-mu)/sd)[None]

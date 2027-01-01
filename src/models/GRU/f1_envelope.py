@@ -229,7 +229,7 @@ def analyze_bundles(bundles, frozen_recipe, seeds, spec=None):
                          "reference": "own-model paired ID validation; Case9 T_avg masked"})
     envelope = pd.DataFrame(envelope)
     if any(set(group.family) != set(families) for _, group in envelope.groupby("model")):
-        raise ValueError("F1 requires every registered inlet family for every model")
+        raise ValueError("F1 requires every registered input family for every model")
     paired_rows = []
     if candidate != "direct":
         import paper_stats

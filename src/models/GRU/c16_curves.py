@@ -37,9 +37,9 @@ def reference_statistics(records, training, physics, masked_keys, prereg=None):
                 if channel == "T_avg" and key in masked_keys:
                     continue
                 y = frame[column].to_numpy(float)[1:]
-                inlet = frame["Input Temperature (C)"].to_numpy(float)
+                t_input = frame["Input Temperature (C)"].to_numpy(float)
                 if ratio_mode and index in ratio_channels:
-                    ref = inlet[1:] + 273.15 if config.get("ratio_ref", "kelvin") == "kelvin" else np.maximum(inlet[1:], 20.0)
+                    ref = t_input[1:] + 273.15 if config.get("ratio_ref", "kelvin") == "kelvin" else np.maximum(t_input[1:], 20.0)
                     selected.append((y, ref))
                     continue
                 if config.get("phys_mode", "") in ("residual", "input_residual") and index in (1, 2):
@@ -47,11 +47,11 @@ def reference_statistics(records, training, physics, masked_keys, prereg=None):
                     kind = "physics"
                 elif channel == "T_inner" and config.get("tinner_mode", "anchor") == "anchor":
                     lead = bool(config.get("anchor_lead", True))
-                    ref = inlet[1:] if lead else inlet[:-1]
-                    kind = "inlet"
+                    ref = t_input[1:] if lead else t_input[:-1]
+                    kind = "input"
                 elif channel == "T_outer" and config.get("touter_mode", "abs") == "anchor_input":
-                    ref = inlet[1:] if config.get("anchor_lead", True) else inlet[:-1]
-                    kind = "inlet"
+                    ref = t_input[1:] if config.get("anchor_lead", True) else t_input[:-1]
+                    kind = "input"
                 elif index in (1, 2) and config.get("other_ch_mode", "abs") == "anchor_initial":
                     ref = np.full(len(y), float(frame[column].iloc[0]))
                     kind = "initial"

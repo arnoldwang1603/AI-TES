@@ -182,7 +182,7 @@ F1 must use the result of F4, not merely the best S6 candidate. `full_arm_table(
 | S8 | F9 plus optional F10, paired fresh 20 seeds | 20–40 |
 | Total | 34 fixed base scientific arms × 20, bridge, follow-ups | 830–1090 |
 
-G7c/G7d have no training eligibility condition in v4. Their existing adoption requirements still apply. Every base result is retained, including negative and inconclusive comparisons; C17 does not replace the base comparison table. The full table reports the actual reconstructed output form per channel: B2_mask/C1 retains the T_inner anchor, C14 is the all-absolute control, and C3 adds only the T_outer inlet anchor.
+G7c/G7d have no training eligibility condition in v4. Their existing adoption requirements still apply. Every base result is retained, including negative and inconclusive comparisons; C17 does not replace the base comparison table. The full table reports the actual reconstructed output form per channel: B2_mask/C1 retains the T_inner anchor, C14 is the all-absolute control, and C3 adds only the T_outer input anchor.
 
 The seed populations are read from v4 JSON, not inferred from the old `S10` label. F4 reuses the complete S20 main-experiment comparison on split seed 42; new split seeds 43 and 44 each use S10. Direct and challenger have matched training seeds within each split and receive separate paired verdicts; the three splits are not pooled. Reusing split 42 adds no new training runs. F1 uses its registered ten-seed population; F9/F10 share the disjoint fresh set. The maximum counts an executable branch; the union of candidate names printed by dry-run can be larger.
 

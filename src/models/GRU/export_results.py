@@ -29,6 +29,8 @@ import re
 import shutil
 import statistics as st
 
+RATIO_TAGS = {'kelvin': 'k', 'celsius20': 'c', 'kelvin_step': 'ks', 'kelvin_init': 'ki'}   # as in tes_gru/config.py
+
 METRICS = ("meta.json", "summary_errors.csv", "summary_errors_val.csv",     # _val: sealed runs (H3)
            "train_history.json", "done.flag")
 CHANNELS = ("T_inner", "T_outer", "T_avg")
@@ -73,7 +75,7 @@ def family(c):
     if c.get('phys_mode'):
         tags.append('ph' + str(c['phys_mode']))
     if c.get('other_ch_mode') == 'ratio_input':
-        tags.append('rt' + str(c.get('ratio_channels', 'R3')) + ('k' if c.get('ratio_ref', 'kelvin') == 'kelvin' else 'c'))
+        tags.append('rt' + str(c.get('ratio_channels', 'R3')) + RATIO_TAGS[c.get('ratio_ref', 'kelvin')])
     if c.get('other_ch_mode') == 'anchor_initial':
         tags.append('init')
     # Keep combinations distinct when an adopted encoder is paired with a
@@ -173,7 +175,7 @@ def leaf_name(c, lp):
     if c.get('phys_mode'):
         p.append('ph' + str(c['phys_mode']))
     if c.get('other_ch_mode') == 'ratio_input':
-        p.append('rt' + str(c.get('ratio_channels', 'R3')) + ('k' if c.get('ratio_ref', 'kelvin') == 'kelvin' else 'c'))
+        p.append('rt' + str(c.get('ratio_channels', 'R3')) + RATIO_TAGS[c.get('ratio_ref', 'kelvin')])
     if c.get('other_ch_mode') == 'anchor_initial':
         p.append('init')
     if c.get("early_step_weight", 1) != 1:
@@ -315,10 +317,10 @@ def stats_row(rs, **extra):
 FAMILY_DOC = [
     ("pos_head_touter_anchor", """The outer-surface temperature is predicted
 the way the inner one always has been: as an offset from a reference built
-from the inlet temperature, instead of as an absolute value (Arnold's
-request, 2026-09-10). Two references: the inlet temperature at that moment
+from the input temperature, instead of as an absolute value (Arnold's
+request, 2026-09-10). Two references: the input temperature at that moment
 ("To-ai" -- the offset is almost as wide as the temperature itself), and a
-slow running average of it ("To-emN" -- the outer wall follows the inlet
+slow running average of it ("To-emN" -- the outer wall follows the input
 like a low-pass filter, and this offset is only a few degrees wide)."""),
     ("pos_head_touter_anchor_excursion_fix", """The outer-surface anchor above
 combined with a gate."""),
@@ -459,12 +461,12 @@ runs from each of the 10 case-type folders (20 in all, fixed once and
 recorded in splits/); absent means the original protocol, where the 15
 validation runs were all linear-charging cases."""),
     ("To-", """how the outer surface temperature is parametrised: "To-ai"
-means it is predicted as an offset from the inlet temperature at that moment
+means it is predicted as an offset from the input temperature at that moment
 (the inner surface's recipe); "To-emN" as an offset from a slow running
-average of the inlet temperature with time constant N steps (N=1200 is 3.3
-h; the outer wall follows the inlet like a low-pass filter, and this
+average of the input temperature with time constant N steps (N=1200 is 3.3
+h; the outer wall follows the input like a low-pass filter, and this
 reference is within 7 degrees of it on average, against 97 for the raw
-inlet); "To-emNx" is the same with the exact one-step solution of the wall's
+input); "To-emNx" is the same with the exact one-step solution of the wall's
 energy balance instead of its first-order approximation (identical to 0.04 %
 at N = 1200; kept for media with a short time constant); absent means it is
 predicted directly."""),

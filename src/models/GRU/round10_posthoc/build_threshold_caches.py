@@ -108,7 +108,7 @@ def main(argv=None):
                 sim = physics_reference.simulate(fr["Input Temperature (C)"], fr["Time (s)"], k_scale=value)
                 to, ta = sim["T_outer_phys"], sim["T_avg_line_phys"]
             else:
-                t_start = nom["T_outer_phys"][0]          # = first inlet value = T0 (isothermal start)
+                t_start = nom["T_outer_phys"][0]          # = first input value = T0 (isothermal start)
                 to = (1.0 - value) * nom["T_outer_phys"] + value * t_start
                 ta = (1.0 - value) * nom["T_avg_line_phys"] + value * nom["T_avg_line_phys"][0]
             refs[key] = (to, ta)
